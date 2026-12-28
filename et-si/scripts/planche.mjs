@@ -1,9 +1,9 @@
 /** Images de contrôle : node scripts/planche.mjs <paquet> <dossier> <échelle> <parallèle> <image,image,...> */
 import { mkdirSync } from "node:fs";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
-const [, , serveUrl, dossier, ech, par, liste] = process.argv; mkdirSync(dossier, { recursive: true });
+const [, , serveUrl, dossier, ech, par, liste, comp = "Video"] = process.argv; mkdirSync(dossier, { recursive: true });
 const commun = { serveUrl, browserExecutable: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", chromiumOptions: { gl: "swangle" }, timeoutInMilliseconds: 120000, logLevel: "error" };
-const composition = await selectComposition({ ...commun, id: "Video", inputProps: { son: false } });
+const composition = await selectComposition({ ...commun, id: comp, inputProps: { son: false } });
 const file = liste.split(",").map(Number); let ko = 0;
 await Promise.all(Array.from({ length: Number(par) }, async () => {
   const puppeteerInstance = await openBrowser("chrome", { browserExecutable: commun.browserExecutable, chromiumOptions: commun.chromiumOptions, logLevel: "error" });

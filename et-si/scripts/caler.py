@@ -13,7 +13,7 @@ for i, p in enumerate(re.split(r"(?<=[.?!])\s+", open(txt, encoding="utf8").read
         else: mots.append({"t": m, "p": i})
 pcm = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", son, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
 seg, info = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4).transcribe(
-    pcm, language="fr", word_timestamps=True, beam_size=5, initial_prompt="Chiffres : 5 secondes, 18 centimètres, 12 mètres, 69 mètres, 18 %, 55 km/h.")
+    pcm, language="fr", word_timestamps=True, beam_size=5, initial_prompt=sys.argv[4] if len(sys.argv) > 4 else None)
 W = [w for s in seg for w in s.words]
 a, b = [norm(m["t"]) for m in mots], [norm(w.word) for w in W]
 for t, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():

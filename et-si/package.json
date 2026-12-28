@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
+    "@fontsource/comic-neue": "^6.0.0",
     "@react-three/fiber": "8.18.0",
     "@remotion/cli": "4.0.551",
     "@remotion/three": "4.0.551",
