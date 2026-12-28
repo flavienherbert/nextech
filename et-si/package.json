@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "calculs": "python3 sujets/gravite-5-secondes/calculs.py"
+    "calculs": "python3 sujets/gravite-5-secondes/calculs.py",
+    "chute": "node --experimental-strip-types scripts/chute.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
@@ -22,5 +23,6 @@
     "@types/react-dom": "18.3.7",
     "@types/three": "0.170.0",
     "typescript": "5.9.3"
-  }
+  },
+  "type": "module"
 }

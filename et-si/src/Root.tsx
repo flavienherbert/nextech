@@ -1,5 +1,3 @@
 import { Composition } from "remotion";
-import { Test3D } from "./Test3D";
-export const Root = () => (
-  <Composition id="Test3D" component={Test3D} width={1080} height={1920} fps={30} durationInFrames={90} />
-);
+import { DUREE_VIDEO, Video } from "../sujets/gravite-5-secondes/Video";
+export const Root = () => <Composition id="Video" component={Video} width={1080} height={1920} fps={30} durationInFrames={Math.round(DUREE_VIDEO * 30)} defaultProps={{ son: false }} />;
