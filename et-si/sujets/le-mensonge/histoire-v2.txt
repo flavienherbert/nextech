@@ -1,0 +1,31 @@
+LE MENSONGE, version 2 (dialogues). RECIT = Tom qui raconte ; TOM, ZOE, MAX, BOULANGER = répliques à l'image.
+
+RECIT: Dans ma ville, quand tu mens, tu grandis. Un centimètre par personne qui te croit.
+RECIT: Et si on découvre ton mensonge, tu redeviens petit.
+RECIT: Ma prof fait deux mètres. Le vendeur de voitures, six. Et lui, c'est Max. Trente mètres.
+RECIT: Il dit à tout le monde qu'il a sauvé Zoé de la rivière.
+RECIT: Moi, c'est Tom. Le plus petit de la ville. J'étais là, ce jour-là. Et je sais que Max ment.
+BOULANGER: Il arrive !
+RECIT: Le sol tremble. Les tuiles tombent.
+MAX: À midi, je raconte tout à la télé !
+RECIT: Dix millions de personnes vont le croire.
+ZOE: Dix millions de centimètres... Tom, ça fait cent kilomètres !
+TOM: Il va écraser la ville.
+ZOE: Moi, je me souviens de rien. Et toi, tu sais ce qui s'est passé ?
+TOM: Oui. J'étais là.
+ZOE: Et t'as rien dit ?
+TOM: Max m'a promis que je serais grand, moi aussi.
+ZOE: Alors viens. Tu vas dire la vérité à tout le monde.
+RECIT: Midi moins cinq. On court.
+MAX: Salut, minus. Dis-leur que je suis un héros.
+RECIT: La lumière rouge s'allume. On est en direct.
+ZOE: Vas-y, Tom. Dis la vérité.
+TOM: C'est pas Max qui a sauvé Zoé. C'est moi !
+RECIT: Plus un bruit. Et tout le monde me croit.
+RECIT: Max perd dix mètres. Puis vingt.
+MAX: Non, non, non !
+RECIT: Il est plus petit que Zoé. Toute la place hurle de joie.
+ZOE: Merci, Tom. Attends... pourquoi tu grandis ?
+RECIT: Parce que moi aussi, j'ai menti.
+RECIT: Personne n'a sauvé Zoé. Elle est sortie toute seule. Max et moi, on a juste regardé.
+RECIT: Et dix millions de personnes viennent de me croire.

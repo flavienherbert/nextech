@@ -11,15 +11,15 @@ export const texVisage = (m: Mimique) => {
   const cle = JSON.stringify(m), deja = cache.get(cle); if (deja) return deja;
   const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 880; const x = cv.getContext("2d")!; x.scale(2, 2); x.translate(256, 226); x.scale(1.22, 1.22); x.translate(-256, -226); x.lineCap = "round"; x.lineJoin = "round";
   const N = "#17120f", { yeux = "ouvert", regard = [0, 0], sourcils = [0, 0], bouche = "plat", iris = "#5b3a1e" } = m, dx = 78, ye = 196, ell = (a: number, b: number, r: number, s: number, c: string) => { x.fillStyle = c; x.beginPath(); x.ellipse(a, b, r, s, 0, 0, 7); x.fill(); };
-  if (m.joues) for (const s of [-1, 1]) ell(256 + s * 128, 268, 30, 18, "rgba(240,90,90,.34)");
+  for (const s of [-1, 1]) { const q = x.createRadialGradient(256 + s * 126, 272, 2, 256 + s * 126, 272, 44); q.addColorStop(0, `rgba(235,80,80,${m.joues ? 0.5 : 0.24})`); q.addColorStop(1, "rgba(235,80,80,0)"); x.fillStyle = q; x.beginPath(); x.arc(256 + s * 126, 272, 44, 0, 7); x.fill(); }
   if (m.taches) for (const s of [-1, 1]) for (const [a, b] of [[0, 0], [17, 9], [-16, 10]]) ell(256 + s * 112 + a, 256 + b, 4, 4, "rgba(140,70,30,.6)");
   for (const s of [-1, 1]) {
     const cx = 256 + s * dx, g = yeux === "grand", rx = g ? 54 : 47, ry = g ? 66 : 56;
     x.strokeStyle = N; x.lineWidth = 11;
     if (yeux === "joie") { x.beginPath(); x.arc(cx, ye + 20, 38, Math.PI * 1.1, Math.PI * 1.9); x.stroke(); } else if (yeux === "ferme") { x.beginPath(); x.arc(cx, ye - 12, 38, Math.PI * 0.12, Math.PI * 0.88); x.stroke(); } else {
       x.save(); x.beginPath(); x.ellipse(cx, ye, rx, ry, 0, 0, 7); x.fillStyle = "#fff"; x.fill(); x.clip();
-      const ri = g ? 23 : 32, px = cx + regard[0] * (rx - ri * 0.8), py = ye + regard[1] * (ry - ri * 0.8); ell(px, py, ri, ri * 1.12, iris); ell(px, py, ri * 0.58, ri * 0.68, "#0c0806"); ell(px - ri * 0.34, py - ri * 0.42, ri * 0.3, ri * 0.34, "#fff"); ell(px + ri * 0.36, py + ri * 0.4, ri * 0.14, ri * 0.16, "rgba(255,255,255,.85)");
-      const t = yeux === "mi" ? 0.62 : yeux === "plisse" ? 0.95 : 0; if (t) { x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000"; x.fillRect(cx - 80, ye - ry - 4, 160, ry * t + 4); if (yeux === "plisse") x.fillRect(cx - 80, ye + ry * 0.62, 160, ry); }
+      const ri = g ? 23 : 32, px = cx + regard[0] * (rx - ri * 0.8), py = ye + regard[1] * (ry - ri * 0.8); ell(px, py, ri, ri * 1.12, iris); { const q = x.createRadialGradient(px, py + ri * 0.5, ri * 0.2, px, py, ri * 1.12); q.addColorStop(0, "rgba(255,255,255,.42)"); q.addColorStop(0.6, "rgba(255,255,255,0)"); q.addColorStop(1, "rgba(0,0,0,.5)"); x.fillStyle = q; x.beginPath(); x.ellipse(px, py, ri, ri * 1.12, 0, 0, 7); x.fill(); } ell(px, py, ri * 0.58, ri * 0.68, "#0c0806"); ell(px - ri * 0.34, py - ri * 0.42, ri * 0.3, ri * 0.34, "#fff"); ell(px + ri * 0.36, py + ri * 0.4, ri * 0.14, ri * 0.16, "rgba(255,255,255,.85)");
+      { const q = x.createLinearGradient(0, ye - ry, 0, ye - ry * 0.25); q.addColorStop(0, "rgba(60,50,80,.42)"); q.addColorStop(1, "rgba(60,50,80,0)"); x.fillStyle = q; x.fillRect(cx - 80, ye - ry, 160, ry); } const t = yeux === "mi" ? 0.62 : yeux === "plisse" ? 0.95 : 0; if (t) { x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000"; x.fillRect(cx - 80, ye - ry - 4, 160, ry * t + 4); if (yeux === "plisse") x.fillRect(cx - 80, ye + ry * 0.62, 160, ry); }
       x.restore(); const haut = ye - ry + (yeux === "mi" ? ry * 0.62 : yeux === "plisse" ? ry * 0.95 : 0);
       x.save(); x.beginPath(); x.rect(cx - 90, haut - 1, 180, yeux === "plisse" ? ry * 0.7 : 200); x.clip(); x.lineWidth = 8; x.beginPath(); x.ellipse(cx, ye, rx, ry, 0, 0, 7); x.stroke(); x.restore();
       x.lineWidth = 14; x.beginPath(); if (yeux === "ouvert" || g) x.ellipse(cx, ye, rx, ry, 0, Math.PI * 1.12, Math.PI * 1.88); else { const w = rx * Math.sqrt(Math.max(0, 1 - ((haut - ye) / ry) ** 2)); x.moveTo(cx - w - 4, haut); x.lineTo(cx + w + 4, haut); } x.stroke();
@@ -29,7 +29,6 @@ export const texVisage = (m: Mimique) => {
     if (m.larme) { ell(cx + s * 18, 282, 13, 20, "#7fd0f5"); ell(cx + s * 14, 276, 4, 6, "#fff"); }
   }
   if (m.sueur) { x.fillStyle = "#8fd8f8"; x.beginPath(); x.moveTo(432, 100); x.quadraticCurveTo(458, 142, 432, 148); x.quadraticCurveTo(406, 142, 432, 100); x.fill(); }
-  x.strokeStyle = "rgba(90,40,20,.55)"; x.lineWidth = 8; x.beginPath(); x.arc(256, 252, 13, 0.3, 2.8); x.stroke();
   x.strokeStyle = N; x.lineWidth = 11; const by = 326, B = () => { x.beginPath(); };
   const ouvre = (w: number, h: number, dents = true) => { const c = new Path2D(); c.moveTo(256 - w, by - 18); c.quadraticCurveTo(256, by - 6, 256 + w, by - 18); c.quadraticCurveTo(256 + w * 0.9, by + h, 256, by + h); c.quadraticCurveTo(256 - w * 0.9, by + h, 256 - w, by - 18); c.closePath(); x.save(); x.fillStyle = "#6b1420"; x.fill(c); x.clip(c); ell(256, by + h, w * 0.62, h * 0.55, "#e8616b"); if (dents) { x.fillStyle = "#fff"; x.fillRect(256 - w, by - 24, 2 * w, 25); } x.restore(); x.stroke(c); };
   if (bouche === "sourire") { B(); x.arc(256, by - 40, 58, 0.45, Math.PI - 0.45); x.stroke(); } else if (bouche === "plat") { B(); x.moveTo(226, by); x.lineTo(286, by); x.stroke(); } else if (bouche === "triste") { B(); x.arc(256, by + 44, 48, Math.PI * 1.2, Math.PI * 1.8); x.stroke(); }
