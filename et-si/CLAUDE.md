@@ -1,12 +1,38 @@
 # Projet « Et si… ? »
-Cahier des charges complet : `BRIEF.md`. L'utilisateur pilote depuis un iPhone : messages courts, aucune commande à lui demander.
-## État
-- Étapes 1 et 2 faites (`sujets/gravite-5-secondes/`). VALIDATION 1 donnée. Étapes 3 à 5 en cours : 26 plans dans `sujets/gravite-5-secondes/Video.tsx`, VALIDATION 2 envoyée (planches dans `planches/`), en attente. Rendu mesuré : 2,5 s/image, soit 75 à 90 min.
-## Technique
-- `npm ci`, puis `npx remotion still src/index.ts Video sortie.jpg --frame=N` (options dans `remotion.config.ts`).
-- OSM : `overpass-api.de` ne répond pas depuis le cloud ; utiliser `overpass.private.coffee` (jamais kumi, qui bloque), puis `scripts/quartier.py`.
-- edge-tts : ajouter `/root/.ccr/ca-bundle.crt` au fichier certifi de l'environnement Python.
-- La tour Eiffel d'OSM est en blocs pleins : utiliser `src/commun/Eiffel.tsx`.
-- Voix Julian (Higgsfield) : `text2speech_v2`, variant `elevenlabs`, voice_id `95429266-c0ac-4137-a209-63b8812b0f23`. Toujours annoncer le coût et attendre l'accord.
+Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en français. Cahier des charges complet : `BRIEF.md`, à relire avant toute nouvelle vidéo. Ne pas toucher au reste du dépôt (site Next.js, `fruit-studio/`).
+
+## Avec l'utilisateur
+- Il pilote depuis un iPhone : messages courts, 6 vignettes verticales par planche au plus, aucune commande à lui demander, son ordinateur n'est jamais utilisé.
+- Honnête et direct, avec des chiffres, sans compliments. Signaler une mauvaise idée.
+- 3 arrêts seulement : 1) script, accroches et faits ; 2) planches notées sur 10 et bande-son ; 3) MP4 final.
+- Aucune dépense (Higgsfield) sans annoncer le coût et obtenir son accord. Jamais de clé ni de mot de passe dans la conversation ou le dépôt.
+- Le dépôt est PUBLIC.
+
+## Règles des vidéos
+- 1080×1920, 30 i/s, 65 à 75 s, H.264. Aucune vidéo générée par IA. Chaque image dépend seulement de `useCurrentFrame()` : ni `useFrame`, ni `Math.random()`, ni horloge ; `random("graine")` de Remotion.
+- Refusé : la 3D jouet (cubes blancs, couleurs vives, plastique, pelouse uniforme). Bâtiments OSM réels avec façades, soleil bas, ombres, brume, ACES, grain, vignette.
+- Au moins 10 plans différents, un événement toutes les 2 à 4 s. Secousse à l'impact seulement (0,4 s). Événement calé sur son mot à 3 images près (`instant(phrase, "mot")`).
+- Personne n'est montré blessé : couper avant le contact.
+- Noir, blanc, rouge `#E5202B`, Archivo 800. Question 2 lignes pendant 3 s, chronomètre dès le déclencheur, un gros chiffre à la fois. Zones sans texte : 150 px en haut, 400 en bas, 140 à droite. `@flavhbt1` et « © OpenStreetMap ».
+- Une exagération visuelle importante se signale à l'écran.
+- Faits calculés et sourcés ; un fait sans source accessible est retiré.
+- Son : -14 LUFS, crête -1 dB, sans musique, silence net au déclencheur. Exporter aussi la version sans bruitages.
+- Note sous 7 : refaire le plan. Vérifier toutes les images soi-même, y compris en mouvement.
+- Tout fichier externe est inscrit dans `CREDITS.md`.
+
+## Organisation
+- `sujets/<sujet>/` : faits, calculs, script, voix, `physique.ts`, `Video.tsx` (plans, chiffres), `bruitages.py`, planches. `src/commun/` : ville, tour Eiffel, planète, eau, poussière, foule, voitures, textes. `src/Root.tsx` : composition active. `livraisons/` : MP4 finaux.
+
+## Commandes
+- `npm ci` ; `npx tsc --noEmit`.
+- Quartier : `python scripts/quartier.py <dossier geo> <lat> <lon>` (OSM par `overpass.private.coffee` ; `overpass-api.de` ne répond pas, ne pas insister sur `kumi.systems`, qui bloque).
+- Chute Rapier : `npm run chute` → `sujets/<sujet>/chute.json`.
+- Voix : `scripts/caler.py`, puis `sujets/<sujet>/bruitages.py`, puis `scripts/mixer.sh <sujet> <durée>` (les .wav ne sont pas versionnés).
 - Contrôle : `npx remotion bundle src/index.ts --out-dir <paquet>`, puis `node scripts/planche.mjs <paquet> <dossier> 0.3 4 <images>`.
-- Son : `scripts/caler.py`, `sujets/<sujet>/bruitages.py`, puis `scripts/mixer.sh <sujet>` (les .wav ne sont pas versionnés).
+- Rendu : supprimer `rendu/`, puis `scripts/rendre.sh <images>` en arrière-plan (reprise automatique), `scripts/sauver-rendu.sh` toutes les 10 min (branche `rendu-temp`, à supprimer après livraison), puis `scripts/assembler.sh <sujet>`.
+
+## Pièges connus
+- edge-tts : ajouter `/root/.ccr/ca-bundle.crt` au fichier certifi de l'environnement Python.
+- Voix Julian (Higgsfield), validée : `text2speech_v2`, variant `elevenlabs`, voice_id `95429266-c0ac-4137-a209-63b8812b0f23`, accélérée avec `atempo=1.07`. 3,3 crédits pour 183 mots.
+- La tour Eiffel d'OSM est en blocs pleins : `src/commun/Eiffel.tsx`. Les voitures sont trop simples pour un gros plan : `Roue.tsx`, `Chaussures.tsx`.
+- L'orientation des quais et façades vient de `quartier.py` ; compter les façades exposées après chaque nouveau quartier.
