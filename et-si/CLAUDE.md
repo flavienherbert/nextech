@@ -50,4 +50,6 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - L'orientation des quais et façades vient de `quartier.py` ; compter les façades exposées après chaque nouveau quartier.
 
 ## Livrées
-- `gravite-5-secondes` : 72,2 s, 39,8 Mo, envoyée pour la VALIDATION 3.
+- `gravite-5-secondes` : 72,2 s, 39,8 Mo, acceptée.
+- `apesanteur-60-secondes` : 70 s, 38,7 Mo, envoyée pour la VALIDATION 3. Un seul plan, une phrase de voix.
+- `le-mensonge` : 93 s, aperçu envoyé, rendu final à lancer après accord.

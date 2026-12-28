@@ -5,4 +5,4 @@ V="-c:v libx264 -preset slow -profile:v high -b:v 4200k -maxrate 9000k -bufsize 
 python3 scripts/coller.py  # retouches éventuelles posées à leur image exacte
 ffmpeg -v error -y -i rendu/colle.mp4 -pix_fmt yuv420p $V -pass 1 -passlogfile rendu/passe -an -f null /dev/null
 ffmpeg -v error -y -i rendu/colle.mp4 -pix_fmt yuv420p $V -pass 2 -passlogfile rendu/passe -an rendu/image.mp4
-for x in "mix:" "voix-seule:-sans-bruitages"; do ffmpeg -v error -y -i rendu/image.mp4 -i $D/${x%%:*}.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart livraisons/$1${x#*:}.mp4; done; ls -l livraisons
+for x in "mix:" "voix-seule:-sans-bruitages"; do ffmpeg -v error -y -i rendu/image.mp4 -i $D/${x%%:*}.wav -map 0:v -map 1:a -c:v copy -af apad -c:a aac -b:a 192k -t $(ffprobe -v error -show_entries format=duration -of default=nk=1:nw=1 rendu/image.mp4) -movflags +faststart livraisons/$1${x#*:}.mp4; done; ls -l livraisons
