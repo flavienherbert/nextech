@@ -17,15 +17,15 @@ const vivant = (x: Acteur, i: number, t: number): Acteur => { const g = `vie${i}
 const Scene = ({ r, u, q, t }: { r: Rendu; u: number; q: number; t: number }) => {
   const { camera, scene } = useThree(), c = camera as THREE.PerspectiveCamera, fond = useMemo(ciel, []), couleur = useMemo(() => new THREE.Color(), []), n = Math.round(t * 30), S = (k: string) => (random(k + n) - 0.5) * 2 * (r.secousse ?? 0);
   const k = u * 0.6 + 0.4 * u * (2 - u), v = typeof r.cam === "function" ? r.cam(u, q) : (r.cam[0].map((a, i) => a + ((r.cam as [Cam, Cam])[1][i] - a) * k) as Cam);
-  c.fov = v[6]; c.near = 0.05; c.far = 1500; c.position.set(v[0] + S("a"), v[1] + S("b"), v[2] + S("c")); c.up.set(0, 1, 0); c.lookAt(v[3] + S("d"), v[4] + S("e"), v[5]); if (Math.hypot(v[3] - v[0], v[4] - v[1], v[5] - v[2]) < 2.4) c.setViewOffset(1080, 1920, 0, 140, 1080, 1920); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  c.fov = v[6]; c.near = 0.05; c.far = r.loin ?? 1500; c.position.set(v[0] + S("a"), v[1] + S("b"), v[2] + S("c")); c.up.set(0, 1, 0); c.lookAt(v[3] + S("d"), v[4] + S("e"), v[5]); if (Math.hypot(v[3] - v[0], v[4] - v[1], v[5] - v[2]) < 2.4) c.setViewOffset(1080, 1920, 0, 140, 1080, 1920); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld();
   const lieu = r.lieu ?? "ville", o = r.ombre ?? 13, d = Math.min(o * 0.75, Math.hypot(v[3] - v[0], v[5] - v[2])), a = Math.atan2(v[5] - v[2], v[3] - v[0]), cx = v[0] + d * Math.cos(a), cz = v[2] + d * Math.sin(a);
-  const I = r.lum ?? {}, dir = I.dir ?? [-0.35, 1, 0.62]; scene.backgroundIntensity = I.ciel ?? 1; scene.background = lieu === "ville" ? fond : couleur.set(r.fond ?? "#8fc7e8"); scene.fog = lieu === "ville" ? new THREE.Fog(couleur.set("#cfeafb").multiplyScalar(I.ciel ?? 1), 60, 420) : null;
+  const I = r.lum ?? {}, dir = I.dir ?? [-0.35, 1, 0.62]; scene.backgroundIntensity = I.ciel ?? 1; scene.background = lieu === "ville" ? fond : couleur.set(r.fond ?? "#8fc7e8"); scene.fog = lieu === "ville" ? new THREE.Fog(couleur.set("#cfeafb").multiplyScalar(I.ciel ?? 1), r.loin ? 300 : 60, r.loin ?? 420) : null;
   return <>
     <hemisphereLight args={[I.ambC ?? "#e6f4ff", I.solC2 ?? "#cdb596", I.amb ?? 1.5]} />
     <directionalLight key={o} position={[cx + dir[0] * 200, dir[1] * 200, cz + dir[2] * 200]} intensity={I.sol ?? 2.6} color={I.solC ?? "#ffeccb"} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-o} shadow-camera-right={o} shadow-camera-top={o} shadow-camera-bottom={-o} shadow-camera-near={20} shadow-camera-far={420} shadow-normalBias={o / 500} shadow-bias={-0.0002} ref={(l) => { if (l) { l.target.position.set(cx, 0, cz); l.target.updateMatrixWorld(); } }} />
     {I.spots?.map((s, i) => <Spot key={i} s={s} />)}
-    <group visible={lieu === "ville"}><Ville /><Beffroi h={r.horloge ?? 11.95} /></group>{lieu === "chambre" && <Chambre t={t} />}
-    {r.a.map((x, i) => <Perso key={i} {...vivant(x, i, t)} />)}{r.x}<Cinema {...r.cine} />
+    <group visible={lieu === "ville"}><Ville /><Beffroi h={r.horloge ?? (t < 45 ? 11.8 : 11.997)} /></group>{lieu === "chambre" && <Chambre t={t} />}
+    {r.a.map((x, i) => <Perso key={i} {...vivant(x, i, t)} />)}{r.x}<Cinema {...(r.cine ?? { mise: Math.hypot(v[3] - v[0], v[4] - v[1], v[5] - v[2]), flou: 1 })} />
   </>;
 };
 const CONTOUR = [[-5, 0], [5, 0], [0, -5], [0, 5], [-4, -4], [4, -4], [-4, 4], [4, 4], [0, 9]].map(([x, y]) => `${x}px ${y}px 0 #0b0b10`).join(",");

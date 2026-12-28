@@ -11,8 +11,8 @@ L = [("t01", "tom", 0, "Dans ma ville, quand tu mens, tu grandis. Un centimètre
  ("b1", "boulanger", .3, "Il arrive !"), ("t04", "tom", .35, "Le sol tremble. Les tuiles tombent."), ("m1", "max", .3, "À midi, je raconte tout à la télé !"),
  ("t05", "tom", .25, "Dix millions de personnes vont le croire."), ("z1", "zoe", .3, "Dix millions de centimètres... Tom, ça fait cent kilomètres !"), ("t06", "tom", .3, "Il va écraser la ville."),
  ("z2", "zoe", .4, "Moi, je me souviens de rien. Et toi, tu sais ce qui s'est passé ?"), ("t07", "tom", .75, "Oui. J'étais là."), ("z3", "zoe", .35, "Et t'as rien dit ?"),
- ("t08", "tom", .5, "Max m'a promis que je serais grand, moi aussi."), ("z4", "zoe", .65, "Alors viens. Tu vas dire la vérité à tout le monde."), ("t09", "tom", .25, "Midi moins cinq. On court."),
- ("m2", "max", .8, "Salut, minus. Dis-leur que je suis un héros."), ("t10", "tom", .35, "La lumière rouge s'allume. On est en direct."), ("z5", "zoe", .3, "Vas-y, Tom. Dis la vérité."),
+ ("t08", "tom", .5, "Max m'a promis que je serais grand, moi aussi."), ("z4", "zoe", .65, "Alors viens. Tu vas dire la vérité à tout le monde."), ("t09", "tom", .25, "Il est midi moins cinq. On court !"),
+ ("m2", "max", .8, "Salut, minus ! Dis-leur que je suis un héros."), ("t10", "tom", .35, "La lumière rouge s'allume. On est en direct."), ("z5", "zoe", .3, "Vas-y, Tom. Dis la vérité."),
  ("t11", "tom", .75, "C'est pas Max qui a sauvé Zoé. C'est moi !"), ("t12", "tom", .6, "Plus un bruit. Et tout le monde me croit. Max perd dix mètres. Puis vingt."), ("m3", "max", .2, "Non, non, non !"),
  ("t13", "tom", .3, "Il est plus petit que Zoé. Toute la place hurle de joie."), ("z6", "zoe", .7, "Merci, Tom. Attends... pourquoi tu grandis ?"),
  ("t14", "tom", .8, "Parce que moi aussi, j'ai menti. Personne n'a sauvé Zoé. Elle est sortie toute seule. Max et moi, on a juste regardé. Et dix millions de personnes viennent de me croire.")]
@@ -73,7 +73,7 @@ for f, q, pause, txt in L:
     dit = cale(x, mots, txt); ko = [m["t"] for m in mots if not m["ok"]]; print(f"{f:4}{q:10}{t:6.2f} {len(x)/SR:5.2f}s {'  ??? '+str(ko)+' entendu : '+dit if ko else ''}")
     for m in mots: m["d"] = round(m["d"]+t, 3); m["f"] = round(m["f"]+t, 3); M.append(m)
     REP.append({"q": q, "d": round(t, 3), "f": round(t+len(x)/SR, 3), "p": mots[0]["p"]}); S.append(x); t += len(x)/SR
-S.append(np.zeros(int(1.6*SR))); z = np.concatenate(S); dur = len(z)/SR
+S.append(np.zeros(int(3.0*SR))); z = np.concatenate(S); dur = len(z)/SR
 # bouche : 0 fermée, 1 entrouverte, 2 ouverte, 3 ronde (énergie + part de graves)
 n = SR//30; B = []; 
 for i in range(int(dur*30)):
