@@ -37,6 +37,7 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - Contrôle : `npx remotion bundle src/index.ts --out-dir <paquet>`, puis `node scripts/planche.mjs <paquet> <dossier> 0.3 4 <images>`.
 - Rendu : supprimer `rendu/`, puis en arrière-plan et en même temps `scripts/rendre.sh <images>` et `scripts/rendre.sh <images> fin` (reprise automatique ; 1,35 s/image à deux contre 2,5 s seul), `scripts/sauver-rendu.sh` toutes les 10 min (branche `rendu-temp`, à supprimer après livraison), puis `scripts/assembler.sh <sujet>`.
 
+- Avant l’assemblage : `python scripts/sauts.py "rendu/m*.mp4"` (40 s) signale les images isolées où une couche manque (vu une fois : image 1500 de l’apesanteur, chiffre et vignette absents).
 - Retouche partielle : `scripts/retoucher.sh <paquet> <liste « début fin »>` ; `assembler.sh` remplace ces images exactement.
 
 ## Pièges connus
