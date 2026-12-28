@@ -27,6 +27,8 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - Son : `scripts/son.sh <sujet>` (Python avec numpy et scipy, `PY=`). Rendu : `COMP=Mensonge scripts/rendre.sh <images>`.
 - Version 2 : `dialogue.py` monte les répliques (`sons/repliques/`), cale les mots et mesure la bouche (`timeline.bouche`, 30 valeurs/s) ; `dit(t, qui, mimique)` l'applique au personnage qui parle à l'image. `src/cartoon/Cinema.tsx` : flou de profondeur, ombre de contact, halo, étalonnage (`cine` dans un plan) ; `lum` : ambiance, soleil, projecteurs. `vivant()` ajoute clignements et respiration.
 - Voix choisies par l'utilisateur (Higgsfield, elevenlabs) : Tom et narration = Evan `f7a46aa0-183a-5327-b554-e71d8c0071bb` ; Zoé = Gracie `09878754-f20b-5330-9790-58a8027ab5b2` ; Max = Dylan `b847bc29-f184-583a-8ad9-d1f1e16d1a60` (rendu plus jeune, hauteur x1,25) ; boulanger = `573e5163-59b3-4926-aab1-951ef2985f81`. Voix d'enfants demandées ; mêmes personnages, histoire compréhensible sans explication.
+- Nouvelle histoire : `sujets/<sujet>/repliques.json` puis `python scripts/dialogue.py <sujet>` ; modèle le plus récent : `sujets/les-mots/` (compteurs projetés à l'écran, tenue `capuchon`, recul automatique des gros plans). Compositions `LesMots`, `ApercuLesMots`.
+- Coût des voix : 0,15 crédit par réplique courte, 0,3 par longue ; compter 20 % de marge pour les reprises et l'annoncer. Six générations en même temps au plus.
 - Whisper : ne pas donner le texte de la réplique en indice, il saute des phrases.
 - Exigences de l'utilisateur (« mode expert ») pour ces histoires :
   - Scénario : chaque scène fait avancer l'histoire, chaque réplique répond à la précédente ; introduction, tension, rebondissement, conclusion.
@@ -65,4 +67,5 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - `gravite-5-secondes` : 72,2 s, 39,8 Mo, acceptée.
 - `apesanteur-60-secondes` : 70 s, 38,7 Mo, envoyée pour la VALIDATION 3. Un seul plan, une phrase de voix.
 - `le-mensonge` : épisode 1, 82,8 s, 42,9 Mo, livré pour la VALIDATION 3.
+- `les-mots` : 67,3 s, 37 Mo, livré pour la VALIDATION 3. Deux répliques mal articulées à refaire si l'utilisateur l'accepte (0,3 crédit) : n° 10 « Rends-moi mes mots ! » et n° 21 « Tiens, Zoé ». Les faire tenir dans la même durée pour ne refaire que ces plans.
 - Suite décidée : une histoire différente et complète par épisode, même ville, mêmes personnages, annonce écrite de l'épisode suivant à la fin (découper une histoire en parties de 15 s est déconseillé).

@@ -26,3 +26,6 @@
 
 ## Le mensonge, épisode 1 : voix
 Voix de synthèse Higgsfield (ElevenLabs), voix prédéfinies : Evan (Tom), Gracie (Zoé), Dylan rajeuni (Max), une voix adulte (boulanger). Musique et bruitages : synthèse maison (`bruitages.py`).
+
+## Les mots : voix
+Mêmes voix de synthèse que « Le mensonge ». Musique et bruitages : synthèse maison.
