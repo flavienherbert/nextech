@@ -9,6 +9,7 @@ import { construireVille, P } from "../../src/commun/batiments";
 import { Bouffee, EauProche, matFissures, Planete, Poussiere } from "../../src/commun/Effets";
 import { Chiffre, Chrono, GrosChiffre, instant, Mentions, Pellicule, Question, SousTitres, usePolices } from "../../src/commun/Habillage";
 import { Jambes } from "../../src/commun/Chaussures";
+import { Roue } from "../../src/commun/Roue";
 import { Instances } from "../../src/commun/Instances";
 import { Ciel, Immeubles, Lumiere, Quartier, useMatieres } from "../../src/commun/Ville";
 import ville from "../../src/donnees/ville.json";
@@ -151,14 +152,14 @@ const Hero = ({ mat, tv, id }: { mat: ReturnType<typeof useMatieres>; tv: number
   const osc = (t0: number, a: number) => { const d = tv - t0; return d <= 0 ? 0 : a * Math.exp(-2.2 * d) * Math.sin(Math.min(d * 9, 60)); };
   const charge = id === "contre-plongee" ? osc(59.78, 0.02) : id === "charge" ? 0.022 * interpolate(tv, [T1 - 0.5, T1 + 0.25], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) }) : id === "double" ? osc(T2 + 0.35, 0.03) + (tv > T2 + 0.35 ? 0.012 : 0) : 0.012;
   fis.seuil.value = id === "fissures" ? interpolate(tv, [T3 - 0.6, T3 + 0.5], [0, 1.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
-  const fantome = useMemo(() => new THREE.MeshBasicMaterial({ color: "#E5202B", transparent: true, opacity: 0.45, depthWrite: false, side: THREE.FrontSide, toneMapped: false }), []);
+  const fantome = useMemo(() => new THREE.MeshBasicMaterial({ color: "#E5202B", transparent: true, opacity: 0.34, depthWrite: false, side: THREE.FrontSide, toneMapped: false }), []);
   const aretes = useMemo(() => new THREE.EdgesGeometry(v.toits, 28), [v]), murs = useMemo(() => { const g: number[] = []; hero.p.forEach((a, i) => { const b = hero.p[(i + 1) % hero.p.length]; for (const y of [0, 4.3, 7.4, 10.5, 13.6, 16.7, 21.4]) g.push(a[0], y, a[1], b[0], y, b[1]); g.push(a[0], 0, a[1], a[0], 21.4, a[1]); }); return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(g, 3)); }, []);
   const bloc = useMemo(() => { const s = new THREE.Shape(hero.p.map(([x, z]) => new THREE.Vector2(x, -z))); return new THREE.ExtrudeGeometry(s, { depth: 21.4, bevelEnabled: false }).rotateX(-Math.PI / 2); }, []);
   const yf = hero.h + 0.2 + 34 * (1 - interpolate(tv, [63.75, T2 + 0.38], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.quad) }));
   return <>
     <group scale={[1, 1 - charge, 1]}><Immeubles v={v} mat={mat} /></group>
     {id === "fissures" && <mesh material={fis.m} position={[face.m[0] + face.n[0] * 0.04, 10.8, face.m[1] + face.n[1] * 0.04]} rotation={[0, Math.atan2(face.n[0], face.n[1]), 0]}><planeGeometry args={[face.l, 21.2]} /></mesh>}
-    {id === "double" && <group position={[0, yf, 0]}>{[bloc, v.toits].map((g, i) => <mesh key={i} geometry={g} material={fantome} />)}{[aretes, murs].map((g, i) => <lineSegments key={i} geometry={g}><lineBasicMaterial color="#ff5a62" transparent opacity={0.95} toneMapped={false} /></lineSegments>)}</group>}
+    {id === "double" && <group position={[0, yf, 0]}>{[bloc, v.toits].map((g, i) => <mesh key={i} geometry={g} material={fantome} />)}{([[v.etages, mat.etages.map], [v.rdc, mat.rdc.map]] as const).map(([g, m], i) => <mesh key={"f" + i} geometry={g} renderOrder={2}><meshBasicMaterial map={m} color="#ff5058" transparent opacity={0.6} depthWrite={false} toneMapped={false} polygonOffset polygonOffsetFactor={-2} /></mesh>)}{[aretes, murs].map((g, i) => <lineSegments key={i} geometry={g}><lineBasicMaterial color="#ff5a62" transparent opacity={0.95} toneMapped={false} /></lineSegments>)}</group>}
   </>;
 };
 const Eclats = ({ t, t0 }: { t: number; t0: number }) => {
@@ -190,7 +191,7 @@ const Scene = ({ plan, tv }: { plan: Plan; tv: number }) => {
   const t = plan.sim(tv), { camera } = useThree(), mat = useMatieres(), c = camera as THREE.PerspectiveCamera, d = plan.decor ?? "rue";
   const k0 = Math.min(1, Math.max(0, (tv - plan.de) / (plan.a - plan.de))), k = plan.doux === false ? k0 : 0.35 * k0 + 0.65 * Easing.inOut(Easing.sin)(k0), mix = (a: V3, b: V3) => a.map((v, i) => v + (b[i] - v) * k) as V3;
   let p = mix(plan.cam[0].p, plan.cam[1].p), q = mix(plan.cam[0].c, plan.cam[1].c); const fov = plan.cam[0].fov + (plan.cam[1].fov - plan.cam[0].fov) * k;
-  if (plan.id === "roue") { const g = garees.find((x) => x.o < 0 && x.s > 118)!; p = R(g.s - 3.6 + k * 0.4, -0.3, 0.38 + k * 0.1); q = R(g.s - 0.9, -3, 0.45 + hauteur(t, g.v) * 0.75); }
+  if (plan.id === "roue") { const g = garees.find((x) => x.o < 0 && x.s > 118)!; p = R(g.s - 3.1 + k * 0.4, -0.45, 0.36 + k * 0.1); q = R(g.s - 1.3, -2.6, 0.42 + hauteur(t, g.v) * 0.75); }
   if (plan.id === "roule") { const s = RAPIDE.s0 + RAPIDE.v * t; p = Av(s + 4.4 - k * 2.6, -4.7, 0.7); q = Av(s + 0.1, RAPIDE.o, 0.75 + hauteur(t, 0.66) * 0.72); }
   if (plan.secousse !== undefined) { const e = (t - plan.secousse) / (plan.id === "contre-plongee" || plan.id === "double" ? 0.0625 * 0.9 : 0.4), dur = plan.id === "contre-plongee" ? (tv - 59.78) / 0.4 : plan.id === "double" ? (tv - instant(27, "tombait") - 0.38) / 0.4 : e; if (dur > 0 && dur < 1) { const f = Math.round(tv * 30), A = 0.2 * (1 - dur) ** 2; p = [p[0] + (random(`s1${f}`) - 0.5) * A, p[1] + (random(`s2${f}`) - 0.5) * A, p[2] + (random(`s3${f}`) - 0.5) * A]; q = [q[0] + (random(`s4${f}`) - 0.5) * A * 4, q[1] + (random(`s5${f}`) - 0.5) * A * 4, q[2]]; } }
   c.fov = fov; c.near = d === "espace" ? 0.01 : d === "ciel" ? 3 : 0.12; c.far = 6500; c.position.set(...p); c.up.set(0, 1, 0); c.lookAt(...q); c.updateProjectionMatrix(); c.updateMatrixWorld();
@@ -209,6 +210,7 @@ const Scene = ({ plan, tv }: { plan: Plan; tv: number }) => {
       {plan.id === "chaussures" && <Mire h={hauteur(t, 0)} />}
       {(plan.id === "retombee" || plan.id === "impact") && <Poussiere liste={bouffees(plan.id)} t={t} />}
       {plan.id === "fissures" && <Eclats t={tv} t0={instant(28, "craquent") - 0.2} />}
+      {plan.id === "roue" && (() => { const i = garees.findIndex((x) => x.o < 0 && x.s > 118), M = voituresRue(t)[i].m; return [-1.565, 1.65].flatMap((x) => [1, -1].map((c) => <Roue key={`${x}${c}`} m={M.clone().multiply(new THREE.Matrix4().makeRotationY(c > 0 ? 0 : Math.PI).setPosition(x, 0.359, c * 0.835))} R={0.378} l={0.3} />)); })()}
       {plan.id === "charge" && <Fleches tv={tv} />}
       {poussiereMurs(plan.id, tv)}
     </>}
