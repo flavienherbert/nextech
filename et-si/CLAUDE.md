@@ -20,6 +20,12 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - Note sous 7 : refaire le plan. Vérifier toutes les images soi-même, y compris en mouvement.
 - Tout fichier externe est inscrit dans `CREDITS.md`.
 
+## Deuxième style : histoire animée (« Le mensonge »)
+- Demandé par l'utilisateur sur vidéo de référence : personnages carrés, couleurs vives, humour, règle impossible, narrateur coupable, compte à rebours, retournement final qui boucle sur le début. Les règles « 3D jouet refusée », musique et OSM ne s'appliquent pas ici. Ne jamais citer ni copier Roblox.
+- `src/cartoon/` : `Visage.ts` (visages dessinés, humeurs `M`), `Perso.tsx` (`Perso`, `POSE`), `Decor.tsx` (ville, place, rivière, chambre). `sujets/le-mensonge/` : `plans.tsx` (un plan par phrase ou presque, 1,3 s en moyenne), `Video.tsx`, `bruitages.py`.
+- Cadre vertical : champ horizontal = 0,56 fois le champ vertical, donc deux personnages côte à côte demandent un champ de 48° ou plus. Sous-titre d'un mot en capitales, jaune pour les mots forts, jamais sur une bouche.
+- Son : `scripts/son.sh <sujet>` (Python avec numpy et scipy, `PY=`). Rendu : `COMP=Mensonge scripts/rendre.sh <images>`.
+
 ## Organisation
 - `sujets/<sujet>/` : faits, calculs, script, voix, `physique.ts`, `Video.tsx` (plans, chiffres), `bruitages.py`, planches. `src/commun/` : ville, tour Eiffel, planète, eau, poussière, foule, voitures, textes. `src/Root.tsx` : composition active. `livraisons/` : MP4 finaux.
 

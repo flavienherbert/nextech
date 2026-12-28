@@ -20,3 +20,6 @@
 | `public/modeles/humains.glb`, bruitages | générés par le projet | |
 | `public/polices/` | [Archivo](https://github.com/Omnibus-Type/Archivo) | SIL OFL 1.1 |
 | `public/voix.mp3` | ElevenLabs, voix Julian, via Higgsfield | compte de l'utilisateur |
+| `public/polices/comic-neue*` | [Comic Neue](https://github.com/crozynski/comicneue) | SIL OFL 1.1 |
+| `public/voix-mensonge.mp3` | ElevenLabs, voix Julian, via Higgsfield | compte de l'utilisateur |
+| personnages, ville et musique du « Mensonge » | générés par le projet | |
