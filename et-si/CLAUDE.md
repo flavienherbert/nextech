@@ -49,6 +49,7 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - Rendu : supprimer `rendu/`, puis en arrière-plan et en même temps `scripts/rendre.sh <images>` et `scripts/rendre.sh <images> fin` (reprise automatique ; 1,35 s/image à deux contre 2,5 s seul), `scripts/sauver-rendu.sh` toutes les 10 min (branche `rendu-temp`, à supprimer après livraison), puis `scripts/assembler.sh <sujet>`.
 
 - Avant l’assemblage : `python scripts/sauts.py "rendu/m*.mp4"` (40 s) signale les images isolées où une couche manque (vu une fois : image 1500 de l’apesanteur, chiffre et vignette absents).
+- Histoires à coupes franches : `python scripts/isolees.py livraisons/<sujet>.mp4` remplace `sauts.py`, qui confond coupes et défauts.
 - Retouche partielle : `scripts/retoucher.sh <paquet> <liste « début fin »>` ; `assembler.sh` remplace ces images exactement.
 
 ## Pièges connus
@@ -63,5 +64,5 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 ## Livrées
 - `gravite-5-secondes` : 72,2 s, 39,8 Mo, acceptée.
 - `apesanteur-60-secondes` : 70 s, 38,7 Mo, envoyée pour la VALIDATION 3. Un seul plan, une phrase de voix.
-- `le-mensonge` : version 2 complète (83 s, 54 plans), style de la scène de l'aveu validé par l'utilisateur, aperçu puis rendu final.
+- `le-mensonge` : épisode 1, 82,8 s, 42,9 Mo, livré pour la VALIDATION 3.
 - Suite décidée : une histoire différente et complète par épisode, même ville, mêmes personnages, annonce écrite de l'épisode suivant à la fin (découper une histoire en parties de 15 s est déconseillé).

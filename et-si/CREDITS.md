@@ -23,3 +23,6 @@
 | `public/polices/comic-neue*` | [Comic Neue](https://github.com/crozynski/comicneue) | SIL OFL 1.1 |
 | `public/voix-mensonge.mp3` | ElevenLabs, voix Julian, via Higgsfield | compte de l'utilisateur |
 | personnages, ville et musique du « Mensonge » | générés par le projet | |
+
+## Le mensonge, épisode 1 : voix
+Voix de synthèse Higgsfield (ElevenLabs), voix prédéfinies : Evan (Tom), Gracie (Zoé), Dylan rajeuni (Max), une voix adulte (boulanger). Musique et bruitages : synthèse maison (`bruitages.py`).
