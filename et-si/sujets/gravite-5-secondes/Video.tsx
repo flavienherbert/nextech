@@ -8,6 +8,7 @@ import { choixVoiture, Foule, mat4, Passant, Voiture, Voitures } from "../../src
 import { construireVille, P } from "../../src/commun/batiments";
 import { Bouffee, EauProche, matFissures, Planete, Poussiere } from "../../src/commun/Effets";
 import { Chiffre, Chrono, GrosChiffre, instant, Mentions, Pellicule, Question, SousTitres, usePolices } from "../../src/commun/Habillage";
+import { Jambes } from "../../src/commun/Chaussures";
 import { Instances } from "../../src/commun/Instances";
 import { Ciel, Immeubles, Lumiere, Quartier, useMatieres } from "../../src/commun/Ville";
 import ville from "../../src/donnees/ville.json";
@@ -33,28 +34,28 @@ export const PLANS: Plan[] = [
   { id: "ouverture", de: 0, a: 2.9, sim: lent(0, 3.3, 2.9, 4.5), cam: [{ p: R(121, 0.7, 1.25), c: R(60, -4, 13), fov: 66 }, { p: R(115, 0.3, 1.7), c: R(60, -4, 13), fov: 62 }] },
   { id: "plongee", de: 2.9, a: 4.9, sim: lent(2.9, 4.55, 4.9, 5.5), sujet: undefined, cam: [{ p: R(100, 1.2, 15), c: R(82, 0, 0), fov: 58 }, { p: R(97, 0.6, 11.5), c: R(82, 0, 0), fov: 60 }] },
   { id: "paris", de: 4.9, a: 7.25, sim: () => -9, lum: { rayon: 330, cible: [180, 0, 0] }, decor: "ciel", cam: [{ p: [455, 82, 95], c: [30, 92, -20], fov: 54 }, { p: [415, 66, 60], c: [20, 96, -20], fov: 54 }] },
-  { id: "rue-normale", de: 7.25, a: 10.38, sim: (t) => t - 10.38, cam: [{ p: R(158, 0.6, 1.65), c: R(110, -1.6, 5.2), fov: 60 }, { p: R(151, 0.2, 1.65), c: R(105, -1.6, 5.6), fov: 60 }] },
-  { id: "declencheur", de: 10.38, a: 13.2, sim: reel(10.4), sujet: "Gravité coupée", cam: [{ p: R(111, 0.2, 1.1), c: R(99, -5, 1.7), fov: 56 }, { p: R(109.5, 0, 1.35), c: R(99, -4.8, 2.5), fov: 56 }] },
-  { id: "chaussures", de: 13.2, a: 18.5, sim: reel(13.3), sujet: "Toi, immobile", lum: { rayon: 22, cible: R(122, -5, 0) }, cam: [{ p: R(119.9, -4.3, 0.42), c: R(122, -5.55, 0.36), fov: 40 }, { p: R(120.3, -4.0, 0.36), c: R(122, -5.55, 0.42), fov: 38 }] },
-  { id: "saut", de: 18.5, a: 20.7, sim: reel(18.95), sujet: "Toi, en plein saut", cam: [{ p: R(130.6, -1.6, 1.2), c: R(JS, JO, 1.5), fov: 52 }, { p: R(130.9, -1.4, 1.5), c: R(JS, JO, 4.4), fov: 56 }] },
-  { id: "saut-facade", de: 20.7, a: 23.95, sim: reel(18.95), sujet: "Toi, en plein saut", cam: [{ p: R(145.5, 2.6, 5.5), c: R(JS, JO, 5.6), fov: 56 }, { p: R(146.5, 3.2, 12.5), c: R(JS, JO, 12.4), fov: 58 }] },
-  { id: "roue", de: 23.95, a: 25.9, sim: reel(24.75), sujet: "Voiture garée", lum: { rayon: 25, cible: R(120, -3, 0) }, cam: [{ p: R(0, 0, 0.42), c: R(0, 0, 0.5), fov: 44 }, { p: R(0, 0, 0.42), c: R(0, 0, 0.75), fov: 44 }] },
+  { id: "rue-normale", de: 7.25, a: 10.5, sim: (t) => t - 10.56, cam: [{ p: R(158, 0.6, 1.65), c: R(110, -1.6, 5.2), fov: 60 }, { p: R(151, 0.2, 1.65), c: R(105, -1.6, 5.6), fov: 60 }] },
+  { id: "declencheur", de: 10.5, a: 13.2, sim: reel(10.56), sujet: "Gravité coupée", cam: [{ p: R(111, 0.2, 1.1), c: R(99, -5, 1.7), fov: 56 }, { p: R(109.5, 0, 1.35), c: R(99, -4.8, 2.5), fov: 56 }] },
+  { id: "chaussures", de: 13.2, a: 18.5, sim: reel(13.3), sujet: "Toi, immobile", lum: { rayon: 22, cible: R(122, -5, 0) }, cam: [{ p: R(120.75, -4.86, 0.4), c: R(122, -5.6, 0.2), fov: 44 }, { p: R(120.9, -4.95, 0.34), c: R(122, -5.6, 0.24), fov: 42 }] },
+  { id: "saut", de: 18.5, a: 20.7, sim: reel(18.95), sujet: "Toi, en plein saut", cam: [{ p: R(131.6, -5.0, 1.25), c: R(JS, JO, 1.5), fov: 52 }, { p: R(131.4, -4.9, 1.0), c: R(JS, JO, 4.6), fov: 58 }] },
+  { id: "saut-facade", de: 20.7, a: 23.95, sim: reel(18.95), sujet: "Toi, en plein saut", cam: [{ p: R(143.5, -0.6, 5.2), c: R(JS, JO, 5.6), fov: 52 }, { p: R(144, 0.2, 13.4), c: R(JS, JO, 12.6), fov: 54 }] },
+  { id: "roue", de: 23.95, a: 25.9, sim: reel(24.75), sujet: "Voiture garée", lum: { rayon: 25, cible: R(120, -3, 0), azimut: 1.75, hauteur: 1.05 }, cam: [{ p: R(0, 0, 0.42), c: R(0, 0, 0.5), fov: 44 }, { p: R(0, 0, 0.42), c: R(0, 0, 0.75), fov: 44 }] },
   { id: "file", de: 25.9, a: 30.2, sim: reel(24.75), sujet: "Voitures garées", cam: [{ p: R(74, 1.3, 1.5), c: R(125, -1.5, 3.4), fov: 60 }, { p: R(82, 0.3, 2.1), c: R(125, -1.5, 5.2), fov: 62 }] },
   { id: "roule", de: 30.2, a: 32.25, sim: reel(30.2, 1.04), sujet: "Voiture à 50 km/h", decor: "avenue", doux: false, cam: [{ p: [0, 0, 0], c: [0, 0, 0], fov: 50 }, { p: [0, 0, 0], c: [0, 0, 0], fov: 50 }] },
-  { id: "survol", de: 32.25, a: 34.95, sim: reel(30.2, 1.04), sujet: "Voiture à 50 km/h", decor: "avenue", cam: [{ p: Av(129, 0.3, 0.85), c: Av(90, 1.2, 2.4), fov: 52 }, { p: Av(126.5, 0.5, 1.0), c: Av(100, 1.2, 4.2), fov: 60 }] },
+  { id: "survol", de: 32.25, a: 34.95, sim: reel(30.2, 1.04), sujet: "Voiture à 50 km/h", decor: "avenue", cam: [{ p: Av(122, 0.4, 9), c: Av(82, 1.2, 0.5), fov: 54 }, { p: Av(131, 0.4, 11), c: Av(92, 1.2, 0.5), fov: 54 }] },
   { id: "seine", de: 34.95, a: 37.9, sim: reel(35.6), sujet: "La Seine", decor: "seine", lum: { rayon: 260, cible: [-160, 0, -120] }, cam: [{ p: [-352, 23, -165], c: [-60, 34, -80], fov: 58 }, { p: [-318, 14, -160], c: [-55, 36, -75], fov: 58 }] },
   { id: "vagues", de: 37.9, a: 41.1, sim: reel(35.6), sujet: "La Seine", decor: "seine", lum: { rayon: 90, cible: [-200, 0, -90] }, cam: [{ p: [-246, -5.9, -108], c: [-120, 8, -52], fov: 62 }, { p: [-241, -6.1, -105], c: [-120, 10, -52], fov: 62 }] },
-  { id: "foule", de: 41.1, a: 42.8, sim: reel(41.0), sujet: "L'air", cam: [{ p: R(83, -16, 1.6), c: R(60, -12, 3.4), fov: 58 }, { p: R(80.5, -15.6, 1.9), c: R(58, -12, 3.8), fov: 58 }] },
-  { id: "espace", de: 42.8, a: 46.35, sim: reel(41.0), sujet: "L'air", decor: "espace", cam: [{ p: [2.0, 1.75, 0.72], c: [0.1, 0.28, 0], fov: 42 }, { p: [1.55, 1.62, 0.5], c: [0.1, 0.42, 0], fov: 42 }] },
-  { id: "suspendu", de: 46.35, a: 48.85, sim: (t) => (t < 48.1 ? lent(46.35, 3.9, 48.1, 5)(t) : 5 + (t - 48.1) * 0.12), sujet: "La gravité revient", lum: { rayon: 130, cible: R(95, 0, 0) }, cam: [{ p: R(152, 0.8, 26), c: R(20, -1, 22), fov: 56 }, { p: R(143, 0.5, 21), c: R(20, -1, 22), fov: 56 }] },
-  { id: "retombee", de: 48.85, a: 51.2, sim: reel(44.62), sujet: "La gravité revient", secousse: 5.98, cam: [{ p: R(110, 0.4, 1.2), c: R(80, -0.6, 5.2), fov: 66 }, { p: R(108, 0.2, 1.35), c: R(80, -0.6, 3.6), fov: 66 }] },
-  { id: "impact", de: 51.2, a: 54.35, sim: reel(46.9), sujet: "Toi, en plein saut", secousse: 6.9, cam: [{ p: R(130, 0.4, 1.3), c: R(JS, JO, 12), fov: 58 }, { p: R(130.2, 0.2, 1.4), c: R(JS, JO, 5.4), fov: 58 }] },
-  { id: "silence", de: 54.35, a: 57.1, sim: lent(54.35, 4.7, 57.1, 4.85), sujet: "Les immeubles", lum: { azimut: 0.95 }, cam: [{ p: R(92, -2.5, 1.7), c: R(27, -9, 11), fov: 56 }, { p: R(84, -4.5, 2.2), c: R(27, -11, 12), fov: 54 }] },
-  { id: "contre-plongee", de: 57.1, a: 60.55, sim: lent(57.1, 4.85, 59.5, 5), sujet: "Les immeubles", secousse: 5.0, lum: { azimut: 0.95 }, cam: [{ p: R(40, -18, 1.4), c: R(27, -12.5, 13.5), fov: 66 }, { p: R(41.5, -15, 1.7), c: R(27, -13.5, 14.5), fov: 66 }] },
-  { id: "charge", de: 60.55, a: 63.6, sim: lent(60.55, 5.05, 63.6, 5.4), sujet: "Les immeubles", lum: { azimut: 0.95 }, cam: [{ p: R(74, -20, 11), c: R(22, -14, 15), fov: 46 }, { p: R(70, -12, 12), c: R(22, -14, 15), fov: 46 }] },
-  { id: "double", de: 63.6, a: 66.35, sim: lent(63.6, 5.4, 66.35, 5.8), sujet: "Les immeubles", secousse: 5.72, lum: { azimut: 0.95 }, cam: [{ p: R(84, -7, 9), c: R(20, -14, 25), fov: 58 }, { p: R(82, -8, 9), c: R(20, -14, 19), fov: 54 }] },
-  { id: "fissures", de: 66.35, a: 68.2, sim: lent(66.35, 5.8, 68.2, 6.1), sujet: "Les immeubles", lum: { azimut: 0.95, rayon: 45, cible: R(30, -14, 6) }, cam: [{ p: R(47, -17, 5), c: R(27, -13.5, 9), fov: 56 }, { p: R(44.5, -15.5, 5.2), c: R(27, -13.8, 9.5), fov: 56 }] },
-  { id: "apres", de: 68.2, a: 70.35, sim: lent(68.2, 6.1, 70.35, 8.25), sujet: "Après", decor: "ciel", lum: { rayon: 330, cible: [180, 0, 0] }, cam: [{ p: [420, 74, 40], c: [40, 78, -30], fov: 56 }, { p: [450, 96, 62], c: [40, 84, -30], fov: 56 }] },
+  { id: "foule", de: 41.1, a: 42.8, sim: reel(41.0), sujet: "L'air", cam: [{ p: R(78, -15.5, 1.5), c: R(56, -12, 3.6), fov: 56 }, { p: R(75.5, -15, 1.8), c: R(54, -12, 4), fov: 56 }] },
+  { id: "espace", de: 42.8, a: 46.35, sim: reel(41.0), sujet: "L'air", decor: "espace", cam: [{ p: [1.75, 1.62, 0.85], c: [-0.05, 0.86, -0.1], fov: 46 }, { p: [1.42, 1.4, 0.68], c: [-0.05, 0.98, -0.1], fov: 46 }] },
+  { id: "suspendu", de: 46.35, a: 48.85, sim: (t) => (t < 48.1 ? lent(46.35, 3.9, 48.1, 5)(t) : 5), sujet: "La gravité revient", lum: { rayon: 130, cible: R(95, 0, 0) }, cam: [{ p: R(152, 0.8, 26), c: R(20, -1, 22), fov: 56 }, { p: R(143, 0.5, 21), c: R(20, -1, 22), fov: 56 }] },
+  { id: "retombee", de: 48.85, a: 51.2, sim: (t) => (t < 49.55 ? 5 + (t - 48.85) * 0.03 : 5.021 + (t - 49.55)), sujet: "La gravité revient", secousse: 5.96, cam: [{ p: R(110, 0.4, 1.2), c: R(80, -0.6, 5.2), fov: 66 }, { p: R(108, 0.2, 1.35), c: R(80, -0.6, 3.6), fov: 66 }] },
+  { id: "impact", de: 51.2, a: 53.72, sim: reel(46.9), sujet: "Toi, en plein saut", cam: [{ p: R(128.6, -4.7, 1.3), c: R(JS, -7.6, 10.5), fov: 62 }, { p: R(128.9, -4.7, 1.3), c: R(JS, -7.4, 6), fov: 62 }] },
+  { id: "silence", de: 53.72, a: 57.1, sim: lent(53.72, 4.7, 57.1, 4.85), sujet: "Les immeubles", lum: { azimut: 0.42, hauteur: 0.6 }, cam: [{ p: R(98, 0.4, 6), c: R(27, -9, 9), fov: 56 }, { p: R(90, -1.5, 5), c: R(27, -11, 11), fov: 54 }] },
+  { id: "contre-plongee", de: 57.1, a: 60.55, sim: lent(57.1, 4.85, 59.78, 5), sujet: "Les immeubles", secousse: 5.0, lum: { azimut: 0.42, hauteur: 0.6 }, cam: [{ p: R(40, -18, 1.4), c: R(27, -12.5, 13.5), fov: 66 }, { p: R(41.5, -15, 1.7), c: R(27, -13.5, 14.5), fov: 66 }] },
+  { id: "charge", de: 60.55, a: 63.6, sim: lent(60.55, 5.05, 63.6, 5.4), sujet: "Les immeubles", lum: { azimut: 0.42, hauteur: 0.6 }, cam: [{ p: R(74, -20, 11), c: R(22, -14, 25), fov: 46 }, { p: R(70, -12, 12), c: R(22, -14, 25.5), fov: 46 }] },
+  { id: "double", de: 63.6, a: 66.35, sim: lent(63.6, 5.4, 66.35, 5.8), sujet: "Les immeubles", secousse: 5.72, lum: { azimut: 0.42, hauteur: 0.6 }, cam: [{ p: R(88, -7, 9), c: R(20, -14, 30), fov: 62 }, { p: R(84, -8, 9), c: R(20, -14, 24), fov: 60 }] },
+  { id: "fissures", de: 66.35, a: 68.2, sim: lent(66.35, 5.8, 68.2, 6.1), sujet: "Les immeubles", lum: { azimut: 0.42, hauteur: 0.6, rayon: 45, cible: R(30, -14, 6) }, cam: [{ p: R(47, -17, 5), c: R(27, -13.5, 9), fov: 56 }, { p: R(44.5, -15.5, 5.2), c: R(27, -13.8, 9.5), fov: 56 }] },
+  { id: "apres", de: 68.2, a: 70.35, sim: lent(68.2, 6.1, 70.35, 8.25), sujet: "Après le retour", decor: "ciel", lum: { rayon: 330, cible: [180, 0, 0] }, cam: [{ p: [405, 60, -95], c: [40, 82, -40], fov: 58 }, { p: [440, 88, -100], c: [40, 82, -40], fov: 58 }] },
   { id: "boucle", de: 70.35, a: 72.2, sim: lent(70.35, 2.55, 72.2, 3.3), cam: [{ p: R(125.5, 1.0, 1.0), c: R(60, -4, 13), fov: 68 }, { p: R(121, 0.7, 1.25), c: R(60, -4, 13), fov: 66 }] },
 ];
 export const DUREE_VIDEO = 72.2;
@@ -75,7 +76,7 @@ const voituresRue = (t: number): Voiture[] => {
   });
 };
 /** Voitures qui roulent dans la rue avant et pendant l'apesanteur (30 km/h). */
-const circulation = (t: number): Voiture[] => [[176, "r1"], [150.5, "r2"], [128, "r3"]].filter(() => t < 3 && t > -8).map(([s, g]) => {
+const circulation = (t: number): Voiture[] => [[113, "r2"], [96, "r3"]].filter(() => t < 3 && t > -8).map(([s, g]) => {
   const x = (s as number) - 8.3 * (t + 1.2), [a, b] = rue(x, -0.2), k = Math.max(0, t); return { ...choixVoiture(g as string), m: mat4(a, hauteur(t, 0.66), b, CAP + Math.PI, 0, 0.05 * k, 0.55) };
 });
 const V_DEBOUT = 0.17;
@@ -94,7 +95,7 @@ const passantsRue = (t: number): Passant[] => QUIDAMS.map((q) => {
 });
 const sauteur = (t: number): Passant => {
   const y = 0.14 + hauteur(t, V_SAUT), [x, z] = rue(JS, JO), a = Math.max(0, Math.min(t, DUREE + 0.4));
-  return { pose: t < -0.12 ? "accroupi" : t < 1.5 ? "saut0" : t < DUREE + 0.15 ? "saut1" : "chute0", graine: "moi7", m: mat4(x, y, z, CAP + Math.PI - 0.5 + a * 0.1, 0.03 * a, -0.05 * a, 0.95) };
+  return { pose: t < -0.12 ? "accroupi" : t < 1.5 ? "saut0" : t < DUREE + 0.15 ? "saut1" : "chute0", graine: "moi7", haut: "#c4161f", m: mat4(x, y, z, CAP + Math.PI - 0.5 + a * 0.1, 0.03 * a, -0.05 * a, 0.95) };
 };
 /** Feuilles et papiers soulevés du sol. */
 const useDebris = (t: number, centre: P, rayon: number, n: number) => {
@@ -126,11 +127,17 @@ const Trace = ({ t }: { t: number }) => {
 };
 /** Mire de 18 cm à côté des chaussures. */
 const Mire = ({ h }: { h: number }) => {
-  const [x, z] = rue(121.62, -5.28), [x2, z2] = rue(121.62, -5.62), m = <meshBasicMaterial color="#E5202B" toneMapped={false} />, H = Math.max(0.004, h);
+  const P0 = (d: number) => rue(121.9 + 0.51 * d, -5.62 + 0.86 * d), m = <meshBasicMaterial color="#E5202B" toneMapped={false} />, H = Math.max(0.004, h), cap = CAP - 1.035, [x, z] = P0(0.27), [xb, zb] = P0(0.06);
   return <group>
-    <mesh position={[x, 0.142 + H / 2, z]}><boxGeometry args={[0.012, H, 0.012]} />{m}</mesh>
-    {[0, H].map((y, i) => <mesh key={i} position={[(x + x2) / 2, 0.143 + y, (z + z2) / 2]} rotation={[0, CAP, 0]}><boxGeometry args={[0.008, 0.006, 0.4]} />{m}</mesh>)}
+    <mesh position={[x, 0.142 + H / 2, z]} rotation={[0, cap, 0]}><boxGeometry args={[0.012, H, 0.012]} />{m}</mesh>
+    {[0, H].map((y, i) => <mesh key={i} position={[xb, 0.144 + y, zb]} rotation={[0, cap, 0]}><boxGeometry args={[0.52, 0.006, 0.006]} />{m}</mesh>)}
   </group>;
+};
+/** Flèches de charge sur le toit : 1 fois le poids, puis 2 fois. */
+const Fleches = ({ tv }: { tv: number }) => {
+  const T = instant(26, "deux"), k = interpolate(tv, [60.7, 61.1, T - 0.3, T + 0.1], [0, 1, 1, 2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), y = hero.h + 1.2;
+  if (k < 0.08) return null;
+  return <>{[0.1, 0.3, 0.5, 0.7, 0.9].map((u) => { const x = face.a[0] + (face.b[0] - face.a[0]) * u - face.n[0] * 3, z = face.a[1] + (face.b[1] - face.a[1]) * u - face.n[1] * 3, L = 2.6 * k + 0.01; return <group key={u} position={[x, y, z]}><mesh position={[0, 0.7, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.75 * Math.min(1, k), 1.4, 24]} /><meshBasicMaterial color="#E5202B" toneMapped={false} /></mesh><mesh position={[0, 1.3 + L / 2, 0]}><boxGeometry args={[0.5, L, 0.5]} /><meshBasicMaterial color="#E5202B" toneMapped={false} /></mesh></group>; })}</>;
 };
 
 // ---------- immeuble vedette ----------
@@ -142,15 +149,16 @@ const Hero = ({ mat, tv, id }: { mat: ReturnType<typeof useMatieres>; tv: number
   const T1 = instant(26, "deux"), T2 = instant(27, "tombait"), T3 = instant(28, "craquent");
   // Charge = 1 − cos : deux fois le poids au pic (tassement visuel exagéré)
   const osc = (t0: number, a: number) => { const d = tv - t0; return d <= 0 ? 0 : a * Math.exp(-2.2 * d) * Math.sin(Math.min(d * 9, 60)); };
-  const charge = id === "contre-plongee" ? osc(59.5, 0.02) : id === "charge" ? 0.022 * interpolate(tv, [T1 - 0.5, T1 + 0.25], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) }) : id === "double" ? osc(T2 + 0.35, 0.03) + (tv > T2 + 0.35 ? 0.012 : 0) : 0.012;
-  fis.seuil.value = id === "fissures" ? interpolate(tv, [T3 - 0.35, T3 + 0.75], [0, 1.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
-  const fantome = useMemo(() => new THREE.MeshBasicMaterial({ color: "#E5202B", transparent: true, opacity: 0.26, depthWrite: false, side: THREE.FrontSide, toneMapped: false }), []);
-  const aretes = useMemo(() => new THREE.EdgesGeometry(v.toits, 28), [v]), murs = useMemo(() => { const g: number[] = []; hero.p.forEach((a, i) => { const b = hero.p[(i + 1) % hero.p.length]; for (const y of [0, 4.3, 21.4]) g.push(a[0], y, a[1], b[0], y, b[1]); g.push(a[0], 0, a[1], a[0], 21.4, a[1]); }); return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(g, 3)); }, []);
+  const charge = id === "contre-plongee" ? osc(59.78, 0.02) : id === "charge" ? 0.022 * interpolate(tv, [T1 - 0.5, T1 + 0.25], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) }) : id === "double" ? osc(T2 + 0.35, 0.03) + (tv > T2 + 0.35 ? 0.012 : 0) : 0.012;
+  fis.seuil.value = id === "fissures" ? interpolate(tv, [T3 - 0.6, T3 + 0.5], [0, 1.15], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const fantome = useMemo(() => new THREE.MeshBasicMaterial({ color: "#E5202B", transparent: true, opacity: 0.45, depthWrite: false, side: THREE.FrontSide, toneMapped: false }), []);
+  const aretes = useMemo(() => new THREE.EdgesGeometry(v.toits, 28), [v]), murs = useMemo(() => { const g: number[] = []; hero.p.forEach((a, i) => { const b = hero.p[(i + 1) % hero.p.length]; for (const y of [0, 4.3, 7.4, 10.5, 13.6, 16.7, 21.4]) g.push(a[0], y, a[1], b[0], y, b[1]); g.push(a[0], 0, a[1], a[0], 21.4, a[1]); }); return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(g, 3)); }, []);
+  const bloc = useMemo(() => { const s = new THREE.Shape(hero.p.map(([x, z]) => new THREE.Vector2(x, -z))); return new THREE.ExtrudeGeometry(s, { depth: 21.4, bevelEnabled: false }).rotateX(-Math.PI / 2); }, []);
   const yf = hero.h + 0.2 + 34 * (1 - interpolate(tv, [63.75, T2 + 0.38], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.quad) }));
   return <>
     <group scale={[1, 1 - charge, 1]}><Immeubles v={v} mat={mat} /></group>
     {id === "fissures" && <mesh material={fis.m} position={[face.m[0] + face.n[0] * 0.04, 10.8, face.m[1] + face.n[1] * 0.04]} rotation={[0, Math.atan2(face.n[0], face.n[1]), 0]}><planeGeometry args={[face.l, 21.2]} /></mesh>}
-    {id === "double" && <group position={[0, yf, 0]}>{[v.etages, v.rdc, v.toits].map((g, i) => <mesh key={i} geometry={g} material={fantome} />)}{[aretes, murs].map((g, i) => <lineSegments key={i} geometry={g}><lineBasicMaterial color="#ff5a62" transparent opacity={0.95} toneMapped={false} /></lineSegments>)}</group>}
+    {id === "double" && <group position={[0, yf, 0]}>{[bloc, v.toits].map((g, i) => <mesh key={i} geometry={g} material={fantome} />)}{[aretes, murs].map((g, i) => <lineSegments key={i} geometry={g}><lineBasicMaterial color="#ff5a62" transparent opacity={0.95} toneMapped={false} /></lineSegments>)}</group>}
   </>;
 };
 const Eclats = ({ t, t0 }: { t: number; t0: number }) => {
@@ -170,9 +178,9 @@ const bouffees = (id: string): Bouffee[] => {
 };
 const poussiereMurs = (id: string, tv: number) => {
   const l: Bouffee[] = [], pied = (n: number, t0: number, r: number, y1: number, op: number) => { for (let k = 0; k < n; k++) { const u = random(`mu${id}${k}`), y = random(`my${id}${k}`) * y1; l.push({ x: face.a[0] + (face.b[0] - face.a[0]) * u + face.n[0] * 0.8, z: face.a[1] + (face.b[1] - face.a[1]) * u + face.n[1] * 0.8, y, t0: t0 + random(`mt${id}${k}`) * 0.5, r: r * fourchette(`mr${id}${k}`, 0.6, 1.3), vx: face.n[0] * 2.4, vz: face.n[1] * 2.4, vy: -0.6, vie: 3.2, op }); } };
-  if (id === "contre-plongee") pied(16, 59.5, 2.6, 20, 0.3); if (id === "double") pied(24, instant(27, "tombait") + 0.38, 4.2, 26, 0.42); if (id === "fissures") pied(22, instant(28, "craquent") - 0.15, 2.8, 20, 0.4);
+  if (id === "contre-plongee") pied(16, 59.78, 2.6, 20, 0.3); if (id === "double") pied(24, instant(27, "tombait") + 0.38, 4.2, 26, 0.42); if (id === "fissures") pied(22, instant(28, "craquent") - 0.35, 3.2, 20, 0.6);
   if (id === "silence") for (let k = 0; k < 14; k++) { const [x, z] = rue(fourchette(`sx${k}`, 34, 78), fourchette(`so${k}`, -20, 4)); l.push({ x, z, y: 1.2, t0: 53.2, r: 9, vy: 1.5, vie: 6, op: 0.2 }); }
-  if (id === "apres") for (let k = 0; k < 46; k++) { const g = garees[Math.floor(random(`ax${k}`) * garees.length)], [x, z] = k % 2 ? rue(g.s, g.o) : av(fourchette(`aa${k}`, -80, 170), fourchette(`ab${k}`, -6, 6)); l.push({ x, z, y: 3, t0: 66 + random(`at${k}`) * 1.2, r: 22, vy: 14, vie: 7, op: 0.32 }); }
+  if (id === "apres") for (let k = 0; k < 46; k++) { const g = garees[Math.floor(random(`ax${k}`) * garees.length)], [x, z] = k % 2 ? rue(g.s, g.o) : av(fourchette(`aa${k}`, -80, 170), fourchette(`ab${k}`, -6, 6)); l.push({ x, z, y: 14, t0: 66 + random(`at${k}`) * 1.2, r: 30, vy: 22, vie: 9, op: 0.5 }); }
   return <Poussiere liste={l} t={tv} />;
 };
 
@@ -183,13 +191,13 @@ const Scene = ({ plan, tv }: { plan: Plan; tv: number }) => {
   const k0 = Math.min(1, Math.max(0, (tv - plan.de) / (plan.a - plan.de))), k = plan.doux === false ? k0 : 0.35 * k0 + 0.65 * Easing.inOut(Easing.sin)(k0), mix = (a: V3, b: V3) => a.map((v, i) => v + (b[i] - v) * k) as V3;
   let p = mix(plan.cam[0].p, plan.cam[1].p), q = mix(plan.cam[0].c, plan.cam[1].c); const fov = plan.cam[0].fov + (plan.cam[1].fov - plan.cam[0].fov) * k;
   if (plan.id === "roue") { const g = garees.find((x) => x.o < 0 && x.s > 118)!; p = R(g.s - 3.6 + k * 0.4, -0.3, 0.38 + k * 0.1); q = R(g.s - 0.9, -3, 0.45 + hauteur(t, g.v) * 0.75); }
-  if (plan.id === "roule") { const s = RAPIDE.s0 + RAPIDE.v * t; p = Av(s + 3.6 - k * 2.2, -3.6, 0.75); q = Av(s + 0.1, RAPIDE.o, 0.75 + hauteur(t, 0.66) * 0.72); }
-  if (plan.secousse !== undefined) { const e = (t - plan.secousse) / (plan.id === "contre-plongee" || plan.id === "double" ? 0.0625 * 0.9 : 0.4), dur = plan.id === "contre-plongee" ? (tv - 59.5) / 0.4 : plan.id === "double" ? (tv - instant(27, "tombait") - 0.38) / 0.4 : e; if (dur > 0 && dur < 1) { const f = Math.round(tv * 30), A = 0.2 * (1 - dur) ** 2; p = [p[0] + (random(`s1${f}`) - 0.5) * A, p[1] + (random(`s2${f}`) - 0.5) * A, p[2] + (random(`s3${f}`) - 0.5) * A]; q = [q[0] + (random(`s4${f}`) - 0.5) * A * 4, q[1] + (random(`s5${f}`) - 0.5) * A * 4, q[2]]; } }
+  if (plan.id === "roule") { const s = RAPIDE.s0 + RAPIDE.v * t; p = Av(s + 4.4 - k * 2.6, -4.7, 0.7); q = Av(s + 0.1, RAPIDE.o, 0.75 + hauteur(t, 0.66) * 0.72); }
+  if (plan.secousse !== undefined) { const e = (t - plan.secousse) / (plan.id === "contre-plongee" || plan.id === "double" ? 0.0625 * 0.9 : 0.4), dur = plan.id === "contre-plongee" ? (tv - 59.78) / 0.4 : plan.id === "double" ? (tv - instant(27, "tombait") - 0.38) / 0.4 : e; if (dur > 0 && dur < 1) { const f = Math.round(tv * 30), A = 0.2 * (1 - dur) ** 2; p = [p[0] + (random(`s1${f}`) - 0.5) * A, p[1] + (random(`s2${f}`) - 0.5) * A, p[2] + (random(`s3${f}`) - 0.5) * A]; q = [q[0] + (random(`s4${f}`) - 0.5) * A * 4, q[1] + (random(`s5${f}`) - 0.5) * A * 4, q[2]]; } }
   c.fov = fov; c.near = d === "espace" ? 0.01 : d === "ciel" ? 3 : 0.12; c.far = 6500; c.position.set(...p); c.up.set(0, 1, 0); c.lookAt(...q); c.updateProjectionMatrix(); c.updateMatrixWorld();
   const soleil = useMemo(() => new THREE.Vector3(0.62, 0.42, 0.66).normalize(), []);
   const cr = useMemo(() => rue(110, 0), []), debris = useDebris(t, plan.id === "chaussures" ? rue(122, -5) : plan.id === "foule" ? rue(62, -13) : rue(104, -3), plan.id === "chaussures" ? 3.2 : 17, plan.id === "chaussures" ? 9 : 75);
   const { scene } = useThree();
-  const lum: Lumiere = { azimut: 2.1, hauteur: 0.52, cible: d === "avenue" ? Av(95, 0, 0) : R(96, -3, 0), rayon: d === "avenue" ? 95 : 85, ...plan.lum };
+  const lum: Lumiere = { azimut: 2.72, hauteur: 0.42, cible: d === "avenue" ? Av(95, 0, 0) : R(96, -3, 0), rayon: d === "avenue" ? 95 : 85, ...plan.lum };
   if (d === "espace") { scene.background = new THREE.Color("#000"); scene.fog = null; scene.environment = null; return <Planete rot={[0, tv]} gonfle={Easing.inOut(Easing.quad)(Math.min(1, Math.max(0, (tv - 43.3) / 2.6)))} soleil={soleil} />; }
   return <>
     <Ciel {...lum} />
@@ -197,10 +205,11 @@ const Scene = ({ plan, tv }: { plan: Plan; tv: number }) => {
     <Hero mat={mat} tv={tv} id={plan.id} />
     {d === "avenue" ? <><VoituresAvenue t={t} /><Trace t={t} /></> : d === "seine" ? <EauProche t={t} centre={plan.id === "vagues" ? [-216, -94] : [-245, -130]} taille={plan.id === "vagues" ? 64 : 110} y={-7.32} /> : <>
       <Voitures liste={[...voituresRue(plan.id === "silence" || plan.id === "contre-plongee" || plan.id === "charge" || plan.id === "double" || plan.id === "fissures" || plan.id === "apres" ? 7.9 : t), ...circulation(t)]} />
-      {!["silence", "contre-plongee", "charge", "double", "fissures", "apres"].includes(plan.id) && <><Foule liste={plan.id === "chaussures" ? [{ pose: "debout0", graine: "moi7", m: mat4(rue(122, -5.6)[0], 0.14 + hauteur(t, 0), rue(122, -5.6)[1], CAP + Math.PI + 0.35, 0.004 * t, 0, 0.9) }] : plan.id.startsWith("saut") || plan.id === "impact" ? [sauteur(t)] : passantsRue(t)} />{d !== "ciel" && <Terrasse t={t} />}{d !== "ciel" && debris}</>}
+      {!["silence", "contre-plongee", "charge", "double", "fissures", "apres"].includes(plan.id) && <>{plan.id === "chaussures" && <Jambes m={mat4(rue(122, -5.6)[0], 0.14 + hauteur(t, 0), rue(122, -5.6)[1], CAP + 2.52, 0.004 * t)} />}<Foule liste={plan.id === "chaussures" ? [] : plan.id.startsWith("saut") || plan.id === "impact" ? [sauteur(t)] : passantsRue(t)} />{d !== "ciel" && <Terrasse t={t} />}{d !== "ciel" && debris}</>}
       {plan.id === "chaussures" && <Mire h={hauteur(t, 0)} />}
       {(plan.id === "retombee" || plan.id === "impact") && <Poussiere liste={bouffees(plan.id)} t={t} />}
       {plan.id === "fissures" && <Eclats t={tv} t0={instant(28, "craquent") - 0.2} />}
+      {plan.id === "charge" && <Fleches tv={tv} />}
       {poussiereMurs(plan.id, tv)}
     </>}
     <mesh position={[cr[0], -50, cr[1]]}><boxGeometry args={[0.01, 0.01, 0.01]} /></mesh>
@@ -222,9 +231,9 @@ export const Video = ({ son = true }: { son?: boolean }) => {
   usePolices(); const f = useCurrentFrame(), { fps } = useVideoConfig(), a = useChargement(), tv = (f + 0.5) / fps, plan = planA(tv), s = plan.sim(tv);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {a && <ThreeCanvas width={1080} height={1920} shadows="soft" gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 0.95 }}><CtxActifs.Provider value={a}><Scene plan={plan} tv={tv} /></CtxActifs.Provider></ThreeCanvas>}
+      {a && <ThreeCanvas width={1080} height={1920} shadows="soft" gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.12 }}><CtxActifs.Provider value={a}><Scene plan={plan} tv={tv} /></CtxActifs.Provider></ThreeCanvas>}
       <Pellicule />
-      <Question lignes={["Et si la gravité", "disparaissait 5 s ?"]} fin={2.95} />
+      <Question lignes={["Et si la gravité disparaissait", "pendant 5 secondes ?"]} fin={2.95} />
       {plan.sujet && <Chrono valeur={s} sujet={plan.sujet} alerte={s >= DUREE} />}
       {CHIFFRES.map((c, i) => <GrosChiffre key={i} c={c} />)}
       <SousTitres /><Mentions pseudo="@flavhbt1" osm={plan.decor !== "espace"} />

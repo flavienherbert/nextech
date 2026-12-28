@@ -49,5 +49,10 @@ V_, F_, C_ = np.vstack(Vs), np.vstack(Fs), np.vstack(Cs); lo, hi = V_.min(0), V_
 V_ = (V_-[(lo[0]+hi[0])/2, lo[1], (lo[2]+hi[2])/2])*k; V_ = np.c_[V_[:, 2], V_[:, 1], -V_[:, 0]]
 u, ct = np.unique(C_.round(1), axis=0, return_counts=True); print("suv", len(F_), [(a.tolist(), int(b)) for a, b in zip(u, ct)][:12])
 C_ = np.clip(C_/max(.3, np.percentile(C_.max(1), 92))*.95, 0, 1)
-m = trimesh.Trimesh(V_, F_, process=False); m.visual = trimesh.visual.ColorVisuals(m, vertex_colors=np.c_[C_*255, np.full(len(C_), 255)].astype(np.uint8))
-sc = trimesh.Scene(); sc.add_geometry(m, geom_name="peinture_suv", node_name="peinture_suv"); print(np.round(sc.bounds, 2).tolist()); sc.export(f"{out}/suv.glb")
+T_ = V_[F_].mean(1); L_ = C_[F_].mean((1, 2)); sat = np.ptp(C_[F_].mean(1), axis=1)
+roue = (np.minimum(abs(T_[:, 0]-1.33), abs(T_[:, 0]+1.33))**2+(T_[:, 1]-.36)**2 < .40**2) & (abs(T_[:, 2]) > .6)
+peint = (L_ > .5) & (sat < .12) & ~roue; vitre = (L_ < .36) & (T_[:, 1] > .95) & ~roue; print("peinture", peint.sum(), "vitre", vitre.sum(), "roue", roue.sum())
+C_ = np.where(C_ < .65, C_*.12, C_*.7); sc = trimesh.Scene()
+for nom_, s_ in (("peinture_suv", peint), ("vitre_suv", vitre), ("autre_suv", ~peint & ~vitre)):
+    m = trimesh.Trimesh(V_, F_[s_], process=False); c_ = C_ if nom_ != "peinture_suv" else np.ones_like(C_)
+    m.visual = trimesh.visual.ColorVisuals(m, vertex_colors=np.c_[c_*255, np.full(len(C_), 255)].astype(np.uint8)); m.remove_unreferenced_vertices(); sc.add_geometry(m, geom_name=nom_, node_name=nom_); print(np.round(sc.bounds, 2).tolist()); sc.export(f"{out}/suv.glb")

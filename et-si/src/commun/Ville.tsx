@@ -6,7 +6,7 @@ import { random } from "remotion";
 import ville from "../donnees/ville.json";
 import { useActifs } from "./actifs";
 import { construireVille, geoBalcon, geoCheminee, geoDalle, geoFenetre, geoLucarne, geoVitreLucarne } from "./batiments";
-import { texturesEtages, texturesRdc, textureZinc } from "./textures";
+import { texturesEtages, texturePierre, texturesRdc, textureZinc } from "./textures";
 import { Instances } from "./Instances";
 import { Eiffel } from "./Eiffel";
 
@@ -83,18 +83,19 @@ const boite2 = (x: number, y: number, z: number, a: number, b: number, c: number
 export const Sols = ({ eau = true }: { eau?: boolean }) => {
   const { sol, tex } = useActifs();
   const m = useMemo(() => ({
-    chaussee: new THREE.MeshStandardMaterial({ map: plan(tex.asphalte, 4), normalMap: plan(tex.asphalteN, 4), color: "#ffffff", roughness: 0.92 }),
+    chaussee: new THREE.MeshStandardMaterial({ map: plan(tex.asphalte, 4), normalMap: plan(tex.asphalteN, 4), color: "#ffffff", roughness: 0.86 }),
     trottoir: new THREE.MeshStandardMaterial({ map: plan(tex.trottoir, 2), normalMap: plan(tex.trottoirN, 2), color: "#ffffff", roughness: 0.9 }),
     herbe: new THREE.MeshStandardMaterial({ map: plan(tex.herbe, 5), color: "#ffffff", roughness: 1 }),
     allee: new THREE.MeshStandardMaterial({ map: plan(tex.beton, 6), color: "#d9cfbf", roughness: 1 }),
     pierre: new THREE.MeshStandardMaterial({ map: plan(tex.beton, 5), color: "#c4b9a6", roughness: 0.95, side: THREE.DoubleSide }),
+    quai: new THREE.MeshStandardMaterial({ map: texturePierre(), color: "#e6dfd2", roughness: 0.95, side: THREE.DoubleSide }),
     bordure: new THREE.MeshStandardMaterial({ color: "#a9a49b", roughness: 0.9, side: THREE.DoubleSide }),
     bassin: new THREE.MeshStandardMaterial({ color: "#2c3a38", roughness: 0.08, metalness: 0.2 }),
     eau: new THREE.MeshStandardMaterial({ color: "#2f3a30", roughness: 0.12, metalness: 0.1, normalMap: plan(tex.eauN, 26), normalScale: new THREE.Vector2(0.55, 0.55) }),
   }), [tex]);
   const M = (g: string, k: keyof typeof m) => sol[g] && <mesh geometry={sol[g]} material={m[k]} receiveShadow />;
   return (<>
-    {M("chaussee", "chaussee")}{M("trottoir", "trottoir")}{M("herbe", "herbe")}{M("allee", "allee")}{M("bordure", "bordure")}{M("quai", "pierre")}{M("bassin", "bassin")}{eau && M("eau", "eau")}{M("pont", "chaussee")}
+    {M("chaussee", "chaussee")}{M("trottoir", "trottoir")}{M("herbe", "herbe")}{M("allee", "allee")}{M("bordure", "bordure")}{M("quai", "quai")}{M("bassin", "bassin")}{eau && M("eau", "eau")}{M("pont", "chaussee")}
     <Pont a={[-121, -113]} b={[-233, -222]} l={35} mat={m.pierre} />
     <Pont a={[210.6, -409]} b={[145.3, -533]} l={8} mat={m.pierre} /><Pont a={[542.7, -500.7]} b={[534, -635]} l={40} mat={m.pierre} />
     <mesh position={[50, -9.2, 50]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[9000, 9000]} /><meshStandardMaterial color="#8a8172" roughness={1} /></mesh>

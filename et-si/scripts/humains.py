@@ -12,7 +12,7 @@ def corps(p, femme=False):
     T = rot("z", -p.get("buste", 2)) @ rot("y", p.get("torsion", 0)); bassin = np.zeros(3)
     up = lambda v: bassin + T @ np.array(v, float)
     ep = .165 if femme else .19
-    P += [(up([0,-.02,0]), up([0,.14,0]), .125 if not femme else .135, .118 if not femme else .105, 2, 1.32), (up([0,.14,0]), up([.01,.40,0]), .118 if not femme else .105, .135 if not femme else .12, 2, 1.42)]
+    P += [(up([0,-.03,0]), up([0,.05,0]), .126 if not femme else .136, .124 if not femme else .128, 3, 1.32), (up([0,.07,0]), up([0,.14,0]), .128 if not femme else .126, .12 if not femme else .107, 2, 1.32), (up([0,.14,0]), up([.01,.40,0]), .118 if not femme else .105, .135 if not femme else .12, 2, 1.42)]
     P += [(up([0,.44,-ep+.03]), up([0,.44,ep-.03]), .062, .062, 2, 1), (up([0,.44,0]), up([.015,.55,0]), .052, .05, 0, 1)]
     tete = T @ rot("z", -p.get("tete", 0)); c = up([.02,.56,0])
     t = lambda v: c + tete @ np.array(v, float)

@@ -9,7 +9,7 @@ export const EauProche = ({ t, centre, taille = 70, y }: { t: number; centre: [n
   const { tex } = useActifs(); const N = 200;
   const { g, ondes, mat } = useMemo(() => {
     const g = new THREE.PlaneGeometry(taille, taille, N, N).rotateX(-Math.PI / 2);
-    const ondes = Array.from({ length: 26 }, (_, i) => { const L = 0.9 + 9 * random(`oL${i}`) ** 2, a = (random(`oa${i}`) - 0.5) * 2.4 + 0.8, k = 6.283 / L; return { kx: k * Math.cos(a), kz: k * Math.sin(a), w: Math.sqrt(9.81 * k), p: random(`op${i}`) * 6.28, a: 0.0085 * L ** 0.75 }; });
+    const ondes = Array.from({ length: 26 }, (_, i) => { const L = 2.4 + 11 * random(`oL${i}`) ** 2, a = (random(`oa${i}`) - 0.5) * 2.4 + 0.8, k = 6.283 / L; return { kx: k * Math.cos(a), kz: k * Math.sin(a), w: Math.sqrt(9.81 * k), p: random(`op${i}`) * 6.28, a: 0.0022 * L ** 0.8 }; });
     const n = tex.eauN.clone(); n.repeat.set(taille / 5, taille / 5); n.needsUpdate = true;
     return { g, ondes, mat: new THREE.MeshStandardMaterial({ color: "#28332b", roughness: 0.07, metalness: 0.12, normalMap: n, normalScale: new THREE.Vector2(0.22, 0.22), envMapIntensity: 1.35 }) };
   }, [taille]);
@@ -19,7 +19,7 @@ export const EauProche = ({ t, centre, taille = 70, y }: { t: number; centre: [n
     for (const o of ondes) { const f = o.kx * X + o.kz * Z - o.w * Math.min(t, 0) + o.p; h += o.a * Math.sin(f); if (t > 0) v -= o.a * o.w * Math.cos(f); }
     // Crêtes qui s'étirent en doigts, creux qui s'élargissent (volume conservé en gros)
     const e = v * Math.max(0, t), bord = Math.min(1, (taille / 2 - Math.max(Math.abs(x), Math.abs(z))) / 9);
-    P.setY(i, (h + (e > 0 ? e * (1 + 0.55 * e) : e * 0.42)) * Math.max(0, bord));
+    P.setY(i, (h + (e > 0 ? e * (1 + 0.5 * e) : e * 0.5)) * Math.max(0, bord));
   }
   P.needsUpdate = true; g.computeVertexNormals();
   return <mesh geometry={g} material={mat} position={[centre[0], y, centre[1]]} receiveShadow />;
@@ -64,12 +64,12 @@ export const matFissures = () => {
   const branche = (X: number, Y: number, a: number, L: number, w: number, d0: number, g: string, n: number) => {
     let d = d0; const pas = 13;
     for (let k = 0; k * pas < L; k++) {
-      a += (random(`${g}a${k}`) - 0.5) * 0.95; const X2 = X + Math.cos(a) * pas, Y2 = Y + Math.sin(a) * pas, l = w * (1 - (k * pas) / L) + 1;
+      const b = a + (random(`${g}a${k}`) - 0.5) * 2.1 * (random(`${g}h${k}`) > 0.35 ? 1 : 0.25), X2 = X + Math.cos(b) * pas, Y2 = Y + Math.sin(b) * pas, l = w * (1 - (k * pas) / L) * (0.6 + 0.8 * random(`${g}w${k}`)) + 0.8;
       d = d0 + (k * pas) / N; const v = Math.min(255, Math.round(d * 255)); x.strokeStyle = `rgba(${v},0,0,1)`; x.lineWidth = l; x.beginPath(); x.moveTo(X, Y); x.lineTo(X2, Y2); x.stroke(); X = X2; Y = Y2;
-      if (n > 0 && random(`${g}b${k}`) < 0.17) branche(X, Y, a + (random(`${g}s${k}`) > 0.5 ? 1 : -1) * (0.5 + random(`${g}q${k}`) * 0.6), (L - k * pas) * 0.62, l * 0.7, d, `${g}.${k}`, n - 1);
+      if (n > 0 && random(`${g}b${k}`) < 0.085) branche(X, Y, a + (random(`${g}s${k}`) > 0.5 ? 1 : -1) * (0.5 + random(`${g}q${k}`) * 0.6), (L - k * pas) * 0.62, l * 0.7, d, `${g}.${k}`, n - 1);
     }
   };
-  for (let i = 0; i < 5; i++) branche(N * (0.12 + i * 0.19), N * (0.99 - random(`fy${i}`) * 0.25), -1.57 + (random(`fa${i}`) - 0.5) * 0.9, 900, 9, random(`f0${i}`) * 0.2, `F${i}`, 2);
+  for (let i = 0; i < 5; i++) branche(N * (0.12 + i * 0.19), N * (0.99 - random(`fy${i}`) * 0.25), -1.57 + (random(`fa${i}`) - 0.5) * 0.9, 1000, 5.5, random(`f0${i}`) * 0.2, `F${i}`, 2);
   const t = new THREE.CanvasTexture(c); t.anisotropy = 8;
   const m = new THREE.MeshStandardMaterial({ color: "#16110d", alphaMap: null, map: t, transparent: true, roughness: 1, polygonOffset: true, polygonOffsetFactor: -4 });
   const seuil = { value: 0 }; m.onBeforeCompile = (s) => { s.uniforms.seuil = seuil; s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform float seuil;").replace("#include <map_fragment>", "vec4 fz=texture2D(map,vMapUv); if(fz.a<.35||fz.r/max(fz.a,.01)>seuil)discard; diffuseColor=vec4(diffuse,.9);"); };

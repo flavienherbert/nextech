@@ -70,3 +70,15 @@ export const textureZinc = () => {
   for (let k = 0; k < 130; k++) { x.fillStyle = `rgba(${random(`zc${k}`) > 0.6 ? "120,96,70" : "40,48,58"},${random(`za${k}`) * 0.16})`; x.beginPath(); x.ellipse(random(`zx${k}`) * N, random(`zy${k}`) * N, 10 + random(`zr${k}`) * 90, 8 + random(`zs${k}`) * 60, 0, 0, 7); x.fill(); }
   return tex(c, true);
 };
+
+/** Mur de quai en gros blocs de pierre (1 motif = 4 m). */
+export const texturePierre = () => {
+  const N = 1024, c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d")!, R = 8, H = N / R;
+  for (let r = 0; r < R; r++) for (let k = 0; k < 4; k++) {
+    const g = `pq${r}-${k}`, L = N / 4, X = k * L + (r % 2 ? L / 2 : 0), l = 52 + random(g) * 16;
+    for (const dx of [0, -N]) { x.fillStyle = `hsl(${36 + random(g + "h") * 6},${9 + random(g + "s") * 9}%,${l}%)`; x.fillRect(X + dx, r * H, L, H); x.fillStyle = "rgba(38,32,24,.75)"; x.fillRect(X + dx, r * H, 6, H); x.fillStyle = "rgba(255,248,232,.18)"; x.fillRect(X + dx + 6, r * H + 6, L - 6, 4); }
+    x.fillStyle = "rgba(38,32,24,.75)"; x.fillRect(0, r * H, N, 6);
+  }
+  for (let i = 0; i < 5000; i++) { x.fillStyle = random(`pg${i}`) > 0.5 ? "rgba(30,24,16,.10)" : "rgba(255,250,235,.09)"; const s = 2 + random(`pt${i}`) * 9; x.fillRect(random(`px${i}`) * N, random(`py${i}`) * N, s, s); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.25, 0.25); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t;
+};

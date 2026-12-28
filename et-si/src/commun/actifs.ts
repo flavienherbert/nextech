@@ -30,8 +30,8 @@ const charger = async (): Promise<Actifs> => {
     G("modeles/outdoor_table_chair_set_01/outdoor_table_chair_set_01.gltf"), G("modeles/street_lamp_01/street_lamp_01.gltf"),
   ]);
   const s = parNom(sol);
-  for (const g of Object.values(s)) { // UV = mètres
-    const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[2 * i] = p.getX(i); uv[2 * i + 1] = p.getZ(i); }
+  for (const [n, g] of Object.entries(s)) { // UV = mètres
+    const p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { const mur = n.startsWith("quai"); uv[2 * i] = mur ? p.getX(i) - p.getZ(i) : p.getX(i); uv[2 * i + 1] = mur ? p.getY(i) : p.getZ(i); }
     g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.computeVertexNormals();
   }
   const h = parNom(humains); for (const g of Object.values(h)) { g.computeVertexNormals(); }

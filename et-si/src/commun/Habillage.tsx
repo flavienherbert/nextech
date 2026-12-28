@@ -36,7 +36,7 @@ export const SousTitres = () => {
 };
 export const Question = ({ lignes, fin }: { lignes: string[]; fin: number }) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(); const o = interpolate(f / fps, [fin - 0.2, fin], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return o ? <div style={{ position: "absolute", left: 60, right: 150, top: 186, opacity: o, fontFamily: POLICE, fontWeight: 800, fontSize: 76, lineHeight: 1.04, letterSpacing: -1.5, color: "#fff", textShadow: OMBRE }}>{lignes.map((l, i) => <div key={i}>{l}</div>)}</div> : null;
+  return o ? <div style={{ position: "absolute", left: 60, right: 150, top: 186, opacity: o, fontFamily: POLICE, fontWeight: 800, fontSize: 56, lineHeight: 1.08, whiteSpace: "nowrap", letterSpacing: -1.5, color: "#fff", textShadow: OMBRE }}>{lignes.map((l, i) => <div key={i}>{l}</div>)}</div> : null;
 };
 /** Chronomètre : `valeur` en secondes ; `alerte` = la gravité est revenue. */
 export const Chrono = ({ valeur, sujet, alerte }: { valeur: number; sujet: string; alerte?: boolean }) => {
@@ -47,7 +47,7 @@ export const Chrono = ({ valeur, sujet, alerte }: { valeur: number; sujet: strin
         <span style={{ fontSize: 104, lineHeight: 1, letterSpacing: -3, color: alerte ? "#ff3b45" : "#fff" }}>{v.toFixed(2).replace(".", ",")}</span><span style={{ fontSize: 44, marginLeft: 10 }}>s</span>
       </div>
       <div style={{ height: 8, width: 400, background: "rgba(255,255,255,.32)", marginTop: 8, borderRadius: 4, overflow: "hidden" }}><div style={{ height: 8, width: 400 * k, background: ROUGE }} /></div>
-      <div style={{ fontWeight: 600, fontSize: 30, marginTop: 12, letterSpacing: 0.5 }}>{sujet}</div>
+      <div style={{ fontWeight: 800, fontSize: 34, marginTop: 12, letterSpacing: 0.5 }}>{sujet}</div>
     </div>
   );
 };
@@ -69,6 +69,6 @@ export const Mentions = ({ osm, pseudo }: { osm?: boolean; pseudo: string }) => 
 /** Vignettage + grain déterministe, sous les textes. */
 export const Pellicule = () => {
   const f = useCurrentFrame();
-  return <><AbsoluteFill style={{ background: "radial-gradient(ellipse 78% 68% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.46) 100%), linear-gradient(rgba(0,0,0,.34), rgba(0,0,0,0) 26%, rgba(0,0,0,0) 62%, rgba(0,0,0,.36) 82%)" }} />
+  return <><AbsoluteFill style={{ background: "radial-gradient(ellipse 78% 68% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.3) 100%), linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,0) 28%, rgba(0,0,0,0) 64%, rgba(0,0,0,.22) 84%)" }} />
     <AbsoluteFill style={{ backgroundImage: `url(${staticFile("textures/grain.png")})`, backgroundPosition: `${Math.floor(random(`gx${f}`) * 512)}px ${Math.floor(random(`gy${f}`) * 512)}px`, opacity: 0.09, mixBlendMode: "overlay" }} /></>;
 };

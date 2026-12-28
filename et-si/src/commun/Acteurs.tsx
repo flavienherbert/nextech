@@ -22,7 +22,7 @@ export const Voitures = ({ liste, ombre = true }: { liste: Voiture[]; ombre?: bo
     const m = mat.clone(); m.side = THREE.DoubleSide; if (m.map) m.map.anisotropy = 8;
     if (nom.includes("peinture")) { m.vertexColors = !!geo.attributes.color; m.color.set("#fff"); m.roughness = 0.28; m.metalness = 0.25; m.envMapIntensity = 1.3; }
     else if (nom.includes("vitre")) { m.color.set("#0b0e11"); m.roughness = 0.06; m.metalness = 0.4; m.transparent = false; m.opacity = 1; m.envMapIntensity = 1.6; }
-    else { m.roughness = 0.6; m.metalness = 0.15; }
+    else { m.vertexColors = !!geo.attributes.color; m.roughness = 0.6; m.metalness = 0.15; }
     return m;
   })])), [a]);
   return <>{Object.entries(a.vehicules).map(([k, ps]) => {
@@ -31,7 +31,7 @@ export const Voitures = ({ liste, ombre = true }: { liste: Voiture[]; ombre?: bo
   })}</>;
 };
 
-export type Passant = { pose: string; m: THREE.Matrix4; graine: string };
+export type Passant = { pose: string; m: THREE.Matrix4; graine: string; haut?: string };
 const HAUTS = ["#2c3440", "#6b5a48", "#8c8f8b", "#1f2022", "#7a3b32", "#4d5a45", "#b8ad98", "#37475c", "#5b4a5e"], BAS = ["#1c222c", "#2b3646", "#3a3632", "#191a1c", "#6d6557"];
 const PEAUX = ["#c99a7c", "#a87352", "#e0b698", "#7a4e36", "#d2a688"], CHEVEUX = ["#1d1713", "#3a2a1d", "#0f0d0c", "#6b4d2c", "#77716b"];
 const choix = (t: string[], g: string) => new THREE.Color(t[Math.floor(random(g) * t.length)]);
@@ -48,7 +48,7 @@ export const Foule = ({ liste }: { liste: Passant[] }) => {
   const groupes = useMemo(() => { const g: Record<string, Passant[]> = {}; for (const p of liste) (g[p.pose + (random(p.graine + "sexe") > 0.5 ? "h" : "f")] ??= []).push(p); return g; }, [liste]);
   return <>{Object.entries(groupes).map(([k, l]) => {
     const g = humains[k].clone(), att = (n: string, t: string[]) => g.setAttribute(n, new THREE.InstancedBufferAttribute(new Float32Array(l.flatMap((p) => choix(t, p.graine + n).toArray())), 3));
-    att("iPeau", PEAUX); att("iCheveux", CHEVEUX); att("iHaut", HAUTS); att("iBas", BAS);
+    att("iPeau", PEAUX); att("iCheveux", CHEVEUX); att("iHaut", HAUTS); l.forEach((p, i) => p.haut && (g.attributes.iHaut as THREE.InstancedBufferAttribute).setXYZ(i, ...(new THREE.Color(p.haut).toArray() as [number, number, number]))); att("iBas", BAS);
     return <Instances key={k + l.map((p) => p.graine).join()} geo={g} mat={mat} m={l.map((p) => p.m)} />;
   })}</>;
 };
