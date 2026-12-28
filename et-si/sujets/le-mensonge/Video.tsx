@@ -4,28 +4,36 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, cancelRender, continueRender, delayRender, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Beffroi, Chambre, Ville } from "../../src/cartoon/Decor";
-import { Perso } from "../../src/cartoon/Perso";
+import { Acteur, Perso } from "../../src/cartoon/Perso";
+import { Cinema } from "../../src/cartoon/Cinema";
 import { usePolices } from "../../src/commun/Habillage";
-import { Cam, DUREE, PLANS, Rendu } from "./plans";
+import { Cam, V3, DUREE, PLANS, Rendu } from "./plans";
 import T from "./timeline.json";
 export const DUREE_VIDEO = DUREE;
 const ciel = () => { const c = document.createElement("canvas"); c.width = 4; c.height = 512; const x = c.getContext("2d")!, g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, "#4fb0f2"); g.addColorStop(0.7, "#a9dcfa"); g.addColorStop(1, "#dff3fd"); x.fillStyle = g; x.fillRect(0, 0, 4, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const Spot = ({ s }: { s: [V3, V3, string, number, number] }) => { const o = useMemo(() => new THREE.Object3D(), []); o.position.set(...s[1]); o.updateMatrixWorld(); return <><primitive object={o} /><spotLight position={s[0]} color={s[2]} intensity={s[3]} angle={s[4]} penumbra={0.8} decay={0} target={o} /></>; };
+/** Vie permanente : clignements irréguliers, respiration, petits regards. */
+const vivant = (x: Acteur, i: number, t: number): Acteur => { const g = `vie${i}`, T0 = 2.4 + 1.8 * random(g), k = (t + 7 * random(g + "b")) % T0, y = x.m?.yeux ?? "ouvert", cligne = k < 0.12 && (y === "ouvert" || y === "mi" || (y === "grand" && x.h < 3)), n = Math.floor(t / 0.7 + 9 * random(g + "c")), sx = 0.14 * (random(g + n) - 0.5), r = x.m?.regard ?? [0, 0]; return { ...x, m: cligne ? { ...x.m, yeux: "ferme" } : { ...x.m, regard: [Math.round((r[0] + sx) * 20) / 20, r[1]] }, pose: { ...x.pose, buste: (x.pose?.buste ?? 0) + 0.014 * Math.sin(t * 2.4 + i * 2), roulis: (x.pose?.roulis ?? 0) + 0.008 * Math.sin(t * 1.1 + i * 3) } }; };
 const Scene = ({ r, u, q, t }: { r: Rendu; u: number; q: number; t: number }) => {
   const { camera, scene } = useThree(), c = camera as THREE.PerspectiveCamera, fond = useMemo(ciel, []), couleur = useMemo(() => new THREE.Color(), []), n = Math.round(t * 30), S = (k: string) => (random(k + n) - 0.5) * 2 * (r.secousse ?? 0);
   const k = u * 0.6 + 0.4 * u * (2 - u), v = typeof r.cam === "function" ? r.cam(u, q) : (r.cam[0].map((a, i) => a + ((r.cam as [Cam, Cam])[1][i] - a) * k) as Cam);
   c.fov = v[6]; c.near = 0.05; c.far = 1500; c.position.set(v[0] + S("a"), v[1] + S("b"), v[2] + S("c")); c.up.set(0, 1, 0); c.lookAt(v[3] + S("d"), v[4] + S("e"), v[5]); if (Math.hypot(v[3] - v[0], v[4] - v[1], v[5] - v[2]) < 2.4) c.setViewOffset(1080, 1920, 0, 140, 1080, 1920); else c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld();
   const lieu = r.lieu ?? "ville", o = r.ombre ?? 13, d = Math.min(o * 0.75, Math.hypot(v[3] - v[0], v[5] - v[2])), a = Math.atan2(v[5] - v[2], v[3] - v[0]), cx = v[0] + d * Math.cos(a), cz = v[2] + d * Math.sin(a);
-  scene.background = lieu === "ville" ? fond : couleur.set(r.fond ?? "#8fc7e8"); scene.fog = lieu === "ville" ? new THREE.Fog("#cfeafb", 90, 420) : null;
+  const I = r.lum ?? {}, dir = I.dir ?? [-0.35, 1, 0.62]; scene.backgroundIntensity = I.ciel ?? 1; scene.background = lieu === "ville" ? fond : couleur.set(r.fond ?? "#8fc7e8"); scene.fog = lieu === "ville" ? new THREE.Fog(couleur.set("#cfeafb").multiplyScalar(I.ciel ?? 1), 60, 420) : null;
   return <>
-    <hemisphereLight args={["#e6f4ff", "#cdb596", 1.75]} />
-    <directionalLight key={o} position={[cx - 0.35 * 200, 200, cz + 0.62 * 200]} intensity={2.5} color="#fff3dc" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-o} shadow-camera-right={o} shadow-camera-top={o} shadow-camera-bottom={-o} shadow-camera-near={20} shadow-camera-far={420} shadow-normalBias={o / 500} shadow-bias={-0.0002} ref={(l) => { if (l) { l.target.position.set(cx, 0, cz); l.target.updateMatrixWorld(); } }} />
+    <hemisphereLight args={[I.ambC ?? "#e6f4ff", I.solC2 ?? "#cdb596", I.amb ?? 1.5]} />
+    <directionalLight key={o} position={[cx + dir[0] * 200, dir[1] * 200, cz + dir[2] * 200]} intensity={I.sol ?? 2.6} color={I.solC ?? "#ffeccb"} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-o} shadow-camera-right={o} shadow-camera-top={o} shadow-camera-bottom={-o} shadow-camera-near={20} shadow-camera-far={420} shadow-normalBias={o / 500} shadow-bias={-0.0002} ref={(l) => { if (l) { l.target.position.set(cx, 0, cz); l.target.updateMatrixWorld(); } }} />
+    {I.spots?.map((s, i) => <Spot key={i} s={s} />)}
     <group visible={lieu === "ville"}><Ville /><Beffroi h={r.horloge ?? 11.95} /></group>{lieu === "chambre" && <Chambre t={t} />}
-    {r.a.map((x, i) => <Perso key={i} {...x} />)}{r.x}
+    {r.a.map((x, i) => <Perso key={i} {...vivant(x, i, t)} />)}{r.x}<Cinema {...r.cine} />
   </>;
 };
 const CONTOUR = [[-5, 0], [5, 0], [0, -5], [0, 5], [-4, -4], [4, -4], [-4, 4], [4, 4], [0, 9]].map(([x, y]) => `${x}px ${y}px 0 #0b0b10`).join(",");
-const FORTS = /mens|grand|croit|croire|mètre|trente|six|max|sauvé|rivière|petit|seul|arrive|boulangerie|tremble|midi|télé|millions|blanche|écraser|souvient|rétrécir|poisson|parler|perdu|court|menti|jamais|oui|rien|promis|fonce|œil|minus|vrai|yeux|rouge|direct|micro|moi|bruit|joie|craquer|vingt|dix/i;
-const SousTitres = ({ t }: { t: number }) => { const M = T.mots, i = M.findIndex((m, k) => t >= m.d - 0.03 && t < Math.min(m.f + (M[k + 1] ? 0.3 : 0.02), (M[k + 1]?.d ?? 1e9) - 0.03)); if (i < 0) return null; const m = M[i], mot = m.t.replace(/[.,!?:]|\u00a0/g, "").toUpperCase(), k = interpolate(t - m.d + 0.03, [0, 0.07, 0.13], [0.8, 1.1, 1], { extrapolateRight: "clamp" }); return <div style={{ position: "absolute", left: 0, right: 0, top: 1270, textAlign: "center", fontFamily: "Archivo", fontWeight: 800, fontSize: 84, letterSpacing: 0, color: FORTS.test(m.t) ? "#ffe14a" : "#fff", textShadow: CONTOUR, transform: `scale(${k})` }}>{mot}</div>; };
+/** Sous-titres : trois mots au plus, le mot dit en couleur ; le nom du personnage dès qu'il parle à l'image. */
+const QUI: Record<string, [string, string]> = { tom: ["TOM", "#ffd23f"], zoe: ["ZOÉ", "#ff9db4"], max: ["MAX", "#4fe0d6"], boulanger: ["LE BOULANGER", "#ffffff"] }, DIRECT = [19, 22, 23, 25, 36, 37];
+const GROUPES = (() => { const g: (typeof T.mots)[] = []; for (const m of T.mots) { const d = g.at(-1), n = d?.at(-1); if (!d || !n || n.p !== m.p || /[.,!?]$/.test(n.t) || d.length >= 3 || d.map((x) => x.t).join(" ").length + m.t.length > 15) g.push([m]); else d.push(m); } return g; })();
+const SousTitres = ({ t }: { t: number }) => { const i = GROUPES.findIndex((g, k) => t >= g[0].d - 0.03 && t < Math.min(g.at(-1)!.f + 0.25, (GROUPES[k + 1]?.[0].d ?? 1e9) - 0.03)); if (i < 0) return null; const g = GROUPES[i], q = g[0].q, direct = q !== "tom" || DIRECT.includes(g[0].p), k = interpolate(t - g[0].d + 0.03, [0, 0.07, 0.13], [0.88, 1.05, 1], { extrapolateRight: "clamp" }), [nom, c] = QUI[q];
+  return <div style={{ position: "absolute", left: 0, right: 0, top: 1250, textAlign: "center", fontFamily: "Archivo", fontWeight: 800 }}>{direct && <div style={{ display: "inline-block", background: c, color: "#14121c", fontSize: 34, letterSpacing: 2, padding: "5px 20px 3px", borderRadius: 10, marginBottom: 12 }}>{nom}</div>}<div style={{ fontSize: 76, lineHeight: 1.05, textShadow: CONTOUR, transform: `scale(${k})`, whiteSpace: "nowrap" }}>{g.map((m, n) => <span key={n} style={{ color: t >= m.d - 0.03 && t < (g[n + 1]?.d ?? 1e9) - 0.03 ? (direct ? c : "#ffe14a") : "#fff" }}>{n ? " " : ""}{m.t.replace(/[.,]$|\.\.\.$/g, "").toUpperCase()}</span>)}</div></div>; };
 export const Video = ({ son = true }: { son?: boolean }) => {
   usePolices(); const [pret, setPret] = useState(false), [h] = useState(() => delayRender("bulles"));
   useEffect(() => { Promise.all([new FontFace("Bulle", `url(${staticFile("polices/comic-neue-latin-700-normal.woff2")})`, { weight: "700" }).load(), new FontFace("Archivo", `url(${staticFile("polices/archivo-latin-800-normal.woff2")})`, { weight: "800" }).load()]).then((l) => { l.forEach((f) => (document.fonts as unknown as { add: (x: FontFace) => void }).add(f)); setPret(true); continueRender(h); }).catch(cancelRender); }, [h]);

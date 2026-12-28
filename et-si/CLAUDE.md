@@ -25,6 +25,9 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - `src/cartoon/` : `Visage.ts` (visages dessinés, humeurs `M`), `Perso.tsx` (`Perso`, `POSE`), `Decor.tsx` (ville, place, rivière, chambre). `sujets/le-mensonge/` : `plans.tsx` (un plan par phrase ou presque, 1,3 s en moyenne), `Video.tsx`, `bruitages.py`.
 - Cadre vertical : champ horizontal = 0,56 fois le champ vertical, donc deux personnages côte à côte demandent un champ de 48° ou plus. Sous-titre d'un mot en capitales, jaune pour les mots forts, jamais sur une bouche.
 - Son : `scripts/son.sh <sujet>` (Python avec numpy et scipy, `PY=`). Rendu : `COMP=Mensonge scripts/rendre.sh <images>`.
+- Version 2 : `dialogue.py` monte les répliques (`sons/repliques/`), cale les mots et mesure la bouche (`timeline.bouche`, 30 valeurs/s) ; `dit(t, qui, mimique)` l'applique au personnage qui parle à l'image. `src/cartoon/Cinema.tsx` : flou de profondeur, ombre de contact, halo, étalonnage (`cine` dans un plan) ; `lum` : ambiance, soleil, projecteurs. `vivant()` ajoute clignements et respiration.
+- Voix choisies par l'utilisateur (Higgsfield, elevenlabs) : Tom et narration = Evan `f7a46aa0-183a-5327-b554-e71d8c0071bb` ; Zoé = Gracie `09878754-f20b-5330-9790-58a8027ab5b2` ; Max = Dylan `b847bc29-f184-583a-8ad9-d1f1e16d1a60` (rendu plus jeune, hauteur x1,25) ; boulanger = `573e5163-59b3-4926-aab1-951ef2985f81`. Voix d'enfants demandées ; mêmes personnages, histoire compréhensible sans explication.
+- Whisper : ne pas donner le texte de la réplique en indice, il saute des phrases.
 - Exigences de l'utilisateur (« mode expert ») pour ces histoires :
   - Scénario : chaque scène fait avancer l'histoire, chaque réplique répond à la précédente ; introduction, tension, rebondissement, conclusion.
   - Continuité : visages, vêtements, couleurs, proportions, décors et style identiques d'un plan à l'autre.
@@ -60,4 +63,4 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 ## Livrées
 - `gravite-5-secondes` : 72,2 s, 39,8 Mo, acceptée.
 - `apesanteur-60-secondes` : 70 s, 38,7 Mo, envoyée pour la VALIDATION 3. Un seul plan, une phrase de voix.
-- `le-mensonge` : 93 s, aperçu envoyé, rendu final à lancer après accord.
+- `le-mensonge` : version 1 (93 s) abandonnée ; version 2 (81 s) : voix faites, `plans.tsx` ne contient que la scène de l’aveu (46,9 à 63,4 s), à valider avant de refaire le reste (plans de la v1 dans l’historique git).
