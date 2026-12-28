@@ -1,0 +1,26 @@
+TOM : Dans ma ville, chacun naît avec un nombre de mots. À zéro, tu ne parles plus jamais.
+TOM : Mon boulanger, il lui en reste cinq.
+BOULANGER : Deux euros.
+TOM : Trois. Et Max, lui, en a un million. Personne ne sait d'où ils viennent.
+TOM : Elle, c'est Zoé, ma meilleure amie. Ce matin, il lui en reste quatre-vingts.
+> 80
+ZOE : Tom, regarde ! Je me tais, et ça descend !
+TOM : Quelqu'un lui vole ses mots.
+ZOE : C'est Max !
+TOM : On fonce chez lui.
+ZOE : Rends-moi mes mots !
+MAX : J'ai rien volé ! Quand j'étais petit, personne ne me parlait. Alors j'ai tout gardé.
+TOM : Il a l'air triste. Je le crois.
+MAX : Ton voleur, c'est facile. Il parle, et son compteur ne bouge pas.
+TOM : On cherche à l'école, au marché, partout. Rien.
+ZOE : Plus que quarante...
+> 40
+MAX : Et toi, Tom ? Il est où, ton compteur ?
+TOM : Le mien ? Il est cassé.
+ZOE : Enlève ta capuche.
+TOM : Zéro. J'ai tout dépensé l'an dernier. Depuis, je parle avec les mots de Zoé.
+TOM : Même cette histoire, je te la raconte avec ses mots. J'avais peur du silence. Zoé, je suis désolé.
+> 0
+MAX : Tiens, Zoé. Je t'en donne la moitié.
+ZOE : Merci, Max.
+TOM : Ouf.
