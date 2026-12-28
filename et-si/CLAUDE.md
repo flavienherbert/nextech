@@ -25,6 +25,14 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - `src/cartoon/` : `Visage.ts` (visages dessinés, humeurs `M`), `Perso.tsx` (`Perso`, `POSE`), `Decor.tsx` (ville, place, rivière, chambre). `sujets/le-mensonge/` : `plans.tsx` (un plan par phrase ou presque, 1,3 s en moyenne), `Video.tsx`, `bruitages.py`.
 - Cadre vertical : champ horizontal = 0,56 fois le champ vertical, donc deux personnages côte à côte demandent un champ de 48° ou plus. Sous-titre d'un mot en capitales, jaune pour les mots forts, jamais sur une bouche.
 - Son : `scripts/son.sh <sujet>` (Python avec numpy et scipy, `PY=`). Rendu : `COMP=Mensonge scripts/rendre.sh <images>`.
+- Exigences de l'utilisateur (« mode expert ») pour ces histoires :
+  - Scénario : chaque scène fait avancer l'histoire, chaque réplique répond à la précédente ; introduction, tension, rebondissement, conclusion.
+  - Continuité : visages, vêtements, couleurs, proportions, décors et style identiques d'un plan à l'autre.
+  - Réalisation : plans larges, moyens et rapprochés ; caméra naturelle ; petits mouvements permanents des personnages ; aucun changement de plan sans raison ; raccords soignés.
+  - Voix : une voix par personnage, expressive, temps de réaction, bouche synchronisée, jamais deux personnages mélangés.
+  - Image : éclairage de cinéma, décors détaillés, cadrages professionnels.
+  - Son : voix prioritaire, musique selon l'émotion, aucun silence accidentel, sous-titres synchronisés.
+  - Avant de valider une scène : scénario, continuité, dialogue et image, qualité, enchaînement. Une scène défectueuse est corrigée avant validation. La qualité passe avant le nombre de plans.
 
 ## Organisation
 - `sujets/<sujet>/` : faits, calculs, script, voix, `physique.ts`, `Video.tsx` (plans, chiffres), `bruitages.py`, planches. `src/commun/` : ville, tour Eiffel, planète, eau, poussière, foule, voitures, textes. `src/Root.tsx` : composition active. `livraisons/` : MP4 finaux.
