@@ -14,6 +14,6 @@ export const V_VOITURE = 0.76;
 const AIR: [number, number][] = [[0, 0], [5, 0.178], [10, 0.316], [20, 0.51], [30, 0.636], [40, 0.721], [60, 0.821]];
 export const airPerdu = (t: number) => { const x = Math.min(60, Math.max(0, t)); for (let i = 1; i < AIR.length; i++) if (x <= AIR[i][0]) { const [a, b] = [AIR[i - 1], AIR[i]]; return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); } return 0.821; };
 export const ROUGE_S = 100;
-export const garees = rangee.filter((g) => !(g.o < 0 && g.s > 92 && g.s < 118)).map((g) => ({ ...g, lacet: g.lacet * 0.2, tangage: g.tangage * 0.55 * (random(g.g + "sens") > 0.5 ? 1 : -1), roulis: g.roulis * 0.6, v: V_VOITURE * (0.9 + random(g.g + "v") * 0.2) }));
+export const garees = rangee.filter((g) => !(g.o < 0 && g.s > 92 && g.s < 118) && !(g.o > 0 && g.s > 103 && g.s < 117)).map((g) => ({ ...g, lacet: g.lacet * 0.2, tangage: g.tangage * 0.55 * (random(g.g + "sens") > 0.5 ? 1 : -1), roulis: g.roulis * 0.6, v: V_VOITURE * (0.9 + random(g.g + "v") * 0.2) }));
 export const rouge = garees.reduce((m, g) => (g.o > 0 && Math.abs(g.s - ROUGE_S) < Math.abs(m.s - ROUGE_S) ? g : m), garees[garees.length - 1]);
 rouge.v = V_VOITURE; rouge.tangage = 0.045; rouge.roulis = 0.02; rouge.lacet = 0.012;
