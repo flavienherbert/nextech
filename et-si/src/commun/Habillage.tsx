@@ -39,8 +39,8 @@ export const Question = ({ lignes, fin }: { lignes: string[]; fin: number }) => 
   return o ? <div style={{ position: "absolute", left: 60, right: 150, top: 186, opacity: o, fontFamily: POLICE, fontWeight: 800, fontSize: 56, lineHeight: 1.08, whiteSpace: "nowrap", letterSpacing: -1.5, color: "#fff", textShadow: OMBRE }}>{lignes.map((l, i) => <div key={i}>{l}</div>)}</div> : null;
 };
 /** Chronomètre : `valeur` en secondes ; `alerte` = la gravité est revenue. */
-export const Chrono = ({ valeur, sujet, alerte }: { valeur: number; sujet: string; alerte?: boolean }) => {
-  const v = Math.max(0, valeur), k = Math.min(1, v / 5);
+export const Chrono = ({ valeur, sujet, alerte, duree = 5 }: { valeur: number; sujet: string; alerte?: boolean; duree?: number }) => {
+  const v = Math.max(0, valeur), k = Math.min(1, v / duree);
   return (
     <div style={{ position: "absolute", left: 60, top: 172, width: 560, fontFamily: POLICE, color: "#fff", textShadow: OMBRE }}>
       <div style={{ display: "flex", alignItems: "baseline", fontVariantNumeric: "tabular-nums", fontWeight: 800 }}>

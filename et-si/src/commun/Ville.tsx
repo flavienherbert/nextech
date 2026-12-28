@@ -108,14 +108,17 @@ export const Quartier = ({ pres, centre, arbresPres, eau, sauf, mat }: { pres: [
   return <><Immeubles v={v} mat={mat} /><Sols eau={eau} /><Arbres centre={centre} pres={arbresPres} /><Eiffel /></>;
 };
 
-export type Lumiere = { azimut: number; hauteur: number; force?: number; cible: [number, number, number]; rayon: number; brume?: [number, number]; env?: number; teinte?: string };
-export const Ciel = ({ azimut, hauteur, force = 4.4, cible, rayon, brume = [260, 1900], env = 0.62, teinte = "#ffd9a8" }: Lumiere) => {
+export type Lumiere = { azimut: number; hauteur: number; force?: number; cible: [number, number, number]; rayon: number; brume?: [number, number]; env?: number; teinte?: string; fond?: number; couleurBrume?: string; stable?: boolean };
+export const Ciel = ({ azimut, hauteur, force = 4.4, cible, rayon, brume = [260, 1900], env = 0.62, teinte = "#ffd9a8", fond = 0.85, couleurBrume = "#c3bdb6", stable }: Lumiere) => {
   const { ciel } = useActifs(); const { scene } = useThree();
   const d = new THREE.Vector3(Math.cos(azimut) * Math.cos(hauteur), Math.sin(hauteur), Math.sin(azimut) * Math.cos(hauteur));
   ciel.mapping = THREE.EquirectangularReflectionMapping; scene.background = ciel; scene.environment = ciel;
   const rot = 0.63 - azimut; scene.environmentRotation.set(0, rot, 0); scene.backgroundRotation.set(0, rot, 0);
-  scene.environmentIntensity = env; scene.backgroundIntensity = 0.85; scene.fog = new THREE.Fog("#c3bdb6", brume[0], brume[1]);
+  scene.environmentIntensity = env; scene.backgroundIntensity = fond; scene.fog = new THREE.Fog(couleurBrume, brume[0], brume[1]);
   const c = new THREE.Vector3(...cible);
+  if (stable) { // cible calée sur la grille de la carte d'ombres : pas de scintillement quand la caméra avance
+    const x = new THREE.Vector3(0, 1, 0).cross(d).normalize(), y = d.clone().cross(x), p = (2 * rayon) / 2048, u = Math.round(c.dot(x) / p) * p, v = Math.round(c.dot(y) / p) * p, w = c.dot(d); c.copy(x.multiplyScalar(u)).addScaledVector(y, v).addScaledVector(d, w);
+  }
   return <directionalLight key={rayon} castShadow position={c.clone().addScaledVector(d, 700).toArray()} intensity={force} color={teinte} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0003} shadow-normalBias={rayon / 900}
     shadow-camera-left={-rayon} shadow-camera-right={rayon} shadow-camera-top={rayon} shadow-camera-bottom={-rayon} shadow-camera-near={50} shadow-camera-far={1500} ref={(l) => { if (l) { l.target.position.copy(c); l.target.updateMatrixWorld(); } }} />;
 };
