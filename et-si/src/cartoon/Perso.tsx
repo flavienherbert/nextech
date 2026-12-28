@@ -5,7 +5,7 @@ import { Mimique, texVisage } from "./Visage";
 
 /** Personnage en blocs arrondis, haut de 2 unités, tourné vers +z, mis à l'échelle à `h` mètres. */
 export type Look = { peau: string; haut: string; manche?: string; bas: string; pieds: string; cheveux: string; coupe: Coupe; visage?: Mimique; motif?: Motif; jupe?: boolean };
-export type Coupe = "tufs" | "couettes" | "banane" | "court" | "long" | "chignon" | "frise" | "toque" | "casquette" | "chauve";
+export type Coupe = "tufs" | "couettes" | "banane" | "court" | "long" | "chignon" | "frise" | "toque" | "casquette" | "chauve" | "capuchon";
 export type Motif = "capuche" | "salopette" | "medaille" | "cravate" | "rayures" | "etoile" | "boutons" | "coeur";
 /** Angles en radians : bras/jambes [avant, écart], buste, tete [bas, tourne, penche]. */
 export type Pose = { bg?: [number, number]; bd?: [number, number]; jg?: number; jd?: number; buste?: number; tete?: [number, number, number]; coude?: [number, number]; y?: number; roulis?: number };
@@ -32,6 +32,9 @@ const COUPES: Record<Coupe, () => THREE.BufferGeometry> = {
   toque: () => fusion([new THREE.CylinderGeometry(0.4, 0.42, 0.26, 32).translate(0, 0.38, 0), ...Array.from({ length: 7 }, (_, i) => boule(0.23, 0.26 * Math.sin(i * 0.9), 0.6, 0.26 * Math.cos(i * 0.9))), boule(0.3, 0, 0.66, 0)]),
   casquette: () => fusion([new THREE.SphereGeometry(0.435, 32, 12, 0, 6.2832, 0, Math.PI / 2).scale(1, 0.62, 1).translate(0, 0.2, 0), new THREE.CylinderGeometry(0.34, 0.34, 0.05, 28, 1, false, -1.2, 2.4).scale(1, 1, 1.1).translate(0, 0.21, 0.32)]),
   chauve: () => boule(0.01, 0, 0, 0),
+  /** Capuche relevée : le visage reste dégagé, un bourrelet marque le bord. */
+  capuchon: () => { const o = 1.78, bord: THREE.Vector3[] = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * (i / 24), x = -Math.cos(a), y = Math.sin(a); bord.push(new THREE.Vector3(0.47 * Math.sin(o / 2) * x, i === 0 || i === 24 ? -0.28 : 0.1 + 0.28 * y, 0.47 * Math.cos(o / 2) + 0.12 * y)); }
+    return fusion([calotte(0.475, 0.72, o), new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bord), 60, 0.05, 10), boule(0.2, 0, 0.36, -0.3, 0.9, 0.9, 1)]); },
 };
 const coupes = new Map<Coupe, THREE.BufferGeometry>(); const geoCoupe = (c: Coupe) => { if (!coupes.has(c)) coupes.set(c, COUPES[c]()); return coupes.get(c)!; };
 const motifs = new Map<string, THREE.CanvasTexture>();
@@ -76,9 +79,9 @@ export const Perso = ({ l, h, p, cap = 0, pose = {}, m = {}, pale = 0 }: Acteur)
       <Mesh g={boite(0.64, 0.64, 0.38, 0.09)} m={matiere(l.haut)} p={[0, 0.93, 0]} />
       {l.jupe ? <Mesh g={new THREE.CylinderGeometry(0.31, 0.44, 0.34, 24).scale(1, 1, 0.75)} m={matiere(l.bas)} p={[0, 0.62, 0]} /> : <Mesh g={boite(0.65, 0.14, 0.385, 0.06)} m={matiere(l.bas)} p={[0, 0.65, 0]} />}
       <Tenue l={L} />{l.motif && !["capuche", "salopette", "medaille"].includes(l.motif) && <mesh position={[0, 0.94, 0.194]} material={matVisage(texMotif(l.motif, l.haut))}><planeGeometry args={[0.54, 0.58]} /></mesh>}
-      {l.motif === "capuche" && <Mesh g={boite(0.56, 0.2, 0.4, 0.1)} m={matiere(l.haut)} p={[0, 1.24, -0.09]} />}
+      {l.motif === "capuche" && l.coupe !== "capuchon" && <Mesh g={boite(0.56, 0.2, 0.4, 0.1)} m={matiere(l.haut)} p={[0, 1.24, -0.09]} />}
       <Bras s={-1} a={pose.bd ?? [0, 0.08]} coude={pose.coude?.[1] ?? 0.22} l={L} /><Bras s={1} a={pose.bg ?? [0, 0.08]} coude={pose.coude?.[0] ?? 0.22} l={L} />
-      <group position={[0, 1.24, 0]} rotation={[t[0], t[1], t[2]]}><group position={[0, HT / 2, 0]}><Mesh g={geoTete} m={matiere(peau, 0.6)} />{l.coupe !== "long" && <Mesh g={oreilles()} m={matiere(peau, 0.6)} />}<Mesh g={nez()} m={matiere(nuance(peau, 0.95), 0.55)} /><mesh geometry={geoVisage} material={matVisage(texVisage(v))} /><Mesh g={geoCoupe(l.coupe)} m={matiere(l.coupe === "toque" ? "#fbfbf7" : l.coupe === "casquette" ? l.haut : l.cheveux, 0.62)} /></group></group>
+      <group position={[0, 1.24, 0]} rotation={[t[0], t[1], t[2]]}><group position={[0, HT / 2, 0]}><Mesh g={geoTete} m={matiere(peau, 0.6)} />{l.coupe !== "long" && l.coupe !== "capuchon" && <Mesh g={oreilles()} m={matiere(peau, 0.6)} />}<Mesh g={nez()} m={matiere(nuance(peau, 0.95), 0.55)} /><mesh geometry={geoVisage} material={matVisage(texVisage(v))} /><Mesh g={geoCoupe(l.coupe)} m={matiere(l.coupe === "toque" ? "#fbfbf7" : l.coupe === "casquette" || l.coupe === "capuchon" ? l.haut : l.cheveux, 0.62)} />{l.coupe === "capuchon" && <Mesh g={memo("meches", () => fusion([-0.2, -0.02, 0.17].map((x, i) => pic(x, 0.27, 0.36, 2.55, 0.3 - i * 0.3, 0.2, 0.1))))} m={matiere(l.cheveux, 0.62)} />}</group></group>
     </group></group>
   </group></group>;
 };

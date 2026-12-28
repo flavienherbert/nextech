@@ -1,0 +1,143 @@
+{
+"fin": 2.6,
+"lignes": [
+[
+"01",
+"tom",
+0,
+"Dans ma ville, chacun naît avec un nombre de mots. À zéro, tu ne parles plus jamais."
+],
+[
+"02",
+"tom",
+0.22,
+"Mon boulanger, il lui en reste cinq."
+],
+[
+"03",
+"boulanger",
+0.3,
+"Deux euros."
+],
+[
+"04",
+"tom",
+0.3,
+"Trois. Et Max, lui, en a un million. Personne ne sait d'où ils viennent."
+],
+[
+"05",
+"tom",
+0.35,
+"Elle, c'est Zoé, ma meilleure amie. Ce matin, il lui en reste quatre-vingts."
+],
+[
+"06",
+"zoe",
+0.3,
+"Tom, regarde ! Je me tais, et ça descend !"
+],
+[
+"07",
+"tom",
+0.3,
+"Quelqu'un lui vole ses mots."
+],
+[
+"08",
+"zoe",
+0.25,
+"C'est Max !"
+],
+[
+"09",
+"tom",
+0.25,
+"On fonce chez lui."
+],
+[
+"10",
+"zoe",
+0.7,
+"Rends-moi mes mots !"
+],
+[
+"11",
+"max",
+0.4,
+"J'ai rien volé ! Quand j'étais petit, personne ne me parlait. Alors j'ai tout gardé."
+],
+[
+"12",
+"tom",
+0.5,
+"Il a l'air triste. Je le crois."
+],
+[
+"13",
+"max",
+0.45,
+"Ton voleur, c'est facile. Il parle, et son compteur ne bouge pas."
+],
+[
+"14",
+"tom",
+0.3,
+"On cherche à l'école, au marché, partout. Rien."
+],
+[
+"15",
+"zoe",
+0.45,
+"Plus que quarante..."
+],
+[
+"16",
+"max",
+0.6,
+"Et toi, Tom ? Il est où, ton compteur ?"
+],
+[
+"17",
+"tom",
+0.55,
+"Le mien ? Il est cassé."
+],
+[
+"18",
+"zoe",
+0.6,
+"Enlève ta capuche."
+],
+[
+"19",
+"tom",
+1.0,
+"Zéro. J'ai tout dépensé l'an dernier. Depuis, je parle avec les mots de Zoé."
+],
+[
+"20",
+"tom",
+0.55,
+"Même cette histoire, je te la raconte avec ses mots. J'avais peur du silence. Zoé, je suis désolé."
+],
+[
+"21",
+"max",
+2.6,
+"Tiens, Zoé. Je t'en donne la moitié."
+],
+[
+"22",
+"zoe",
+0.7,
+"Merci, Max."
+],
+[
+"23",
+"tom",
+0.55,
+"Ouf."
+]
+]
+}

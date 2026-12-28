@@ -5,9 +5,9 @@ import { Instances } from "../commun/Instances";
 import { fusion, matiere } from "./Perso";
 
 /** Décor de dessin animé. Rue le long de x (façades à z = ±9), place à l'est (x 45 à 95), rivière à l'ouest (x = -75). */
-const C = (g: THREE.BufferGeometry, coul: string) => { const x = g.index ? g.toNonIndexed() : g, k = new THREE.Color(coul), n = x.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); x.setAttribute("color", new THREE.BufferAttribute(a, 3)); return x; };
-const B = (l: number, h: number, p: number, x: number, y: number, z: number, c: string) => C(new THREE.BoxGeometry(l, h, p).translate(x, y, z), c);
-const cyl = (r0: number, r1: number, h: number, x: number, y: number, z: number, c: string, n = 20) => C(new THREE.CylinderGeometry(r0, r1, h, n).translate(x, y, z), c);
+export const C = (g: THREE.BufferGeometry, coul: string) => { const x = g.index ? g.toNonIndexed() : g, k = new THREE.Color(coul), n = x.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); x.setAttribute("color", new THREE.BufferAttribute(a, 3)); return x; };
+export const B = (l: number, h: number, p: number, x: number, y: number, z: number, c: string) => C(new THREE.BoxGeometry(l, h, p).translate(x, y, z), c);
+export const cyl = (r0: number, r1: number, h: number, x: number, y: number, z: number, c: string, n = 20) => C(new THREE.CylinderGeometry(r0, r1, h, n).translate(x, y, z), c);
 export const matSommets = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide });
 const Bloc = ({ g, m = matSommets, ...r }: { g: THREE.BufferGeometry; m?: THREE.Material } & Record<string, unknown>) => <mesh geometry={g} material={m} castShadow receiveShadow {...r} />;
 const texte = (() => { const c = new Map<string, THREE.CanvasTexture>(); return (t: string, coul: string, fond: string, L = 1024, H = 160, taille = 112) => { const k = t + coul + fond + L + H; if (c.has(k)) return c.get(k)!; const cv = document.createElement("canvas"); cv.width = L; cv.height = H; const x = cv.getContext("2d")!; if (fond) { x.fillStyle = fond; x.fillRect(0, 0, L, H); } x.fillStyle = coul; x.textAlign = "center"; x.textBaseline = "middle"; let s = taille; do { x.font = `800 ${s}px Archivo`; s -= 4; } while (x.measureText(t).width > L * 0.92); x.fillText(t, L / 2, H * 0.54); const q = new THREE.CanvasTexture(cv); q.colorSpace = THREE.SRGBColorSpace; q.anisotropy = 8; c.set(k, q); return q; }; })();
