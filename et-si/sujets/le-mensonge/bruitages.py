@@ -2,7 +2,7 @@
 import json, os, subprocess, sys, numpy as np
 sys.path.insert(0, "scripts"); from synthe import *; import synthe
 from scipy.io import wavfile
-O = "sujets/le-mensonge/sons/"; os.makedirs(O, exist_ok=True); DUR = 92.7; U = R.uniform
+O = "sujets/le-mensonge/sons/"; os.makedirs(O, exist_ok=True); DUR = 93.0; U = R.uniform
 MOTS = json.load(open("sujets/le-mensonge/timeline.json"))["mots"]
 def D(p, m=None): return next(x["d"] for x in MOTS if x["p"] == p and (m is None or m in x["t"].lower()))
 FIN = [x["f"] for x in MOTS if x["p"] == 59][-1]
@@ -79,7 +79,7 @@ d = D(56)-D(55); fx(foule(d, 300), D(55), .17); fx(bravo(d), D(55), .17)
 for i, n in enumerate((69, 73, 76, 81)): fx(note(hz(n), .9, 4), D(55)+i*.12, .12)
 fx(glisse(620, 560, .7, .03), D(56)+.7, .06); fx(boum(1.1, 60, .1), D(57), .3); fx(glisse(110, 520, D(59)-D(58)), D(58), .12); fx(souffle(D(59)-D(58), 200, 900, .8), D(58), .10)
 c = D(59, "craquer"); [fx(craque(U(.08, .2)), c-.2+U(0, .35), U(.12, .3), U(-.4, .4)) for _ in range(9)]; fx(boum(.9, 85, .6), c, .4)
-fx(plouf(1.0), FIN, .32); fx(fondu(nappe(.78, 49), .03, .1), FIN, .25); fx(boum(1.4, 55, .4), FIN+.77, .6)
+fx(plouf(1.0), FIN, .32); fx(fondu(nappe(1.03, 49), .03, .1), FIN, .25); fx(boum(1.4, 55, .4), FIN+1.02, .6)
 # les bruitages s'effacent sous la voix
 e = np.sqrt(np.convolve(v**2, np.ones(4800)/4800, "same")); e = np.pad(e, (0, max(0, len(piste)-len(e))))[:len(piste)]; duck = 1-.45*np.clip(e/.12, 0, 1)
 z = piste*duck[:, None]; n = min(len(v), len(z)); z[:n] += v[:n, None]*.72
