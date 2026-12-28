@@ -24,7 +24,7 @@ Calculs vérifiables : `python3 calculs.py` (résultats dans `calculs-resultats.
 
 ## Réserves
 
-- **Les 18 cm ne sont pas la hauteur totale.** Le corps debout est aussi comprimé comme un ressort (résonance de 5 à 6 Hz, [Matsumoto et Griffin, résumé](https://eprints.soton.ac.uk/10679/)). Modèle simple : 0,9 à 1,2 m au total. Le script attribue donc les 18 cm à la rotation, et dit « à peine » par rapport aux 12 m du sauteur.
+- **Les 18 cm ne sont pas la hauteur totale.** Le corps debout est aussi comprimé comme un ressort (résonance de 5 à 6 Hz, Matsumoto et Griffin, université de Southampton, extrait lu via moteur de recherche, page bloquée donc non vérifiée). Modèle simple : 0,9 à 1,2 m au total. Le script attribue donc les 18 cm à la rotation, et dit « à peine » par rapport aux 12 m du sauteur.
 - **Si le globe entier perdait sa gravité**, rien ne flotterait : la pression interne pousserait le sol vers le haut à 1 g, soit 123 m en 5 s ([équation du mouvement, université d'Arizona](https://www.as.arizona.edu/~mrenzo/courses/400A/notes-lecture-HSE.html) + calcul). D'où « le sol reste solide » dans le script.
 
 ## Écartés
