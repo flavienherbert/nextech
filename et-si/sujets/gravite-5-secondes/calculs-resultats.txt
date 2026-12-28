@@ -1,0 +1,47 @@
+
+## 1. Rotation de la Terre (personne immobile, Paris 48,86° N)
+accélération verticale 14.66 mm/s2 ; hauteur en 5 s = 18.3 cm ; retombée à 6.8 km/h
+
+## 1b. Mais le corps est aussi un ressort (résonance verticale 5 à 6 Hz)
+f=5 Hz amorti=0.3: v=0.21 m/s -> 1.23 m en 5 s
+f=5 Hz amorti=0.5: v=0.17 m/s -> 1.04 m en 5 s
+f=6 Hz amorti=0.3: v=0.17 m/s -> 1.06 m en 5 s
+f=6 Hz amorti=0.5: v=0.14 m/s -> 0.89 m en 5 s
+
+## 2. Marche et saut
+marche 1.7 pas/s, 5 cm crête à crête : v max 0.27 m/s -> 1.52 m
+marche 1.9 pas/s, 5 cm crête à crête : v max 0.30 m/s -> 1.68 m
+marche 2.0 pas/s, 5 cm crête à crête : v max 0.31 m/s -> 1.75 m
+saut de 29 cm : départ 2.37 m/s -> 12.0 m à 5 s, sommet 12.4 m, impact 54 km/h après 1.9 s
+saut de 30 cm : départ 2.43 m/s -> 12.3 m à 5 s, sommet 12.6 m, impact 55 km/h après 1.9 s
+saut de 38 cm : départ 2.74 m/s -> 13.9 m à 5 s, sommet 14.3 m, impact 58 km/h après 2.0 s
+
+## 3. Voiture garée : quart de véhicule, 2 masses (pneu + suspension)
+Brookes 250 kg, 30 kN/m, amorti 0.2: v=0.69 m/s -> 3.6 m ; impact 31 km/h
+Brookes 250 kg, 30 kN/m, amorti 0.3: v=0.63 m/s -> 3.3 m ; impact 29 km/h
+Brookes 250 kg, 30 kN/m, amorti 0.4: v=0.58 m/s -> 3.1 m ; impact 28 km/h
+souple 350 kg, 1,1 Hz, amorti 0.2: v=1.06 m/s -> 5.5 m ; impact 37 km/h
+souple 350 kg, 1,1 Hz, amorti 0.3: v=0.95 m/s -> 4.9 m ; impact 36 km/h
+souple 350 kg, 1,1 Hz, amorti 0.4: v=0.87 m/s -> 4.5 m ; impact 34 km/h
+ferme 350 kg, 1,5 Hz, amorti 0.2: v=0.83 m/s -> 4.3 m ; impact 33 km/h
+ferme 350 kg, 1,5 Hz, amorti 0.3: v=0.76 m/s -> 4.0 m ; impact 32 km/h
+ferme 350 kg, 1,5 Hz, amorti 0.4: v=0.70 m/s -> 3.7 m ; impact 31 km/h
+
+## 4. Voiture qui roule à 50 km/h : plus d'appui, plus d'adhérence
+distance en 5 s : 69 m
+
+## 5. Air : simulation 1D (sol fixe, atmosphère standard, gaz adiabatique)
+pression au sol à 5 s : 831 hPa (18 % de moins) = altitude 1642 m ; vent vertical à 10 m : 0.31 m/s
+contrôle (gravité normale) : 1010 hPa
+
+## 6. Seine : qui gagne, la rotation ou la pression de l'air ?
+air : 8.5 tonnes/m2 vers le bas ; rotation sur 5 m d'eau : 7.5 kg/m2 vers le haut
+
+## 7. Retour brutal : charge appliquée d'un coup sur une structure élastique
+amorti 0% : pic = 2.00 x le poids
+amorti 2% : pic = 1.94 x le poids
+amorti 5% : pic = 1.85 x le poids
+
+## 8. Si le globe aussi perdait sa gravité (hors hypothèse)
+le sol accélérerait à g vers le haut (gradient de pression intact) : 123 m en 5 s
+contrôle par simulation d'une colonne de roche : 123 m
