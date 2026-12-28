@@ -205,7 +205,7 @@ const Scene = ({ plan, tv }: { plan: Plan; tv: number }) => {
     <Quartier pres={PRES} centre={d === "seine" ? [-140, -60] : d === "avenue" ? [362, 24] : [285, -110]} arbresPres={d === "ciel" ? 90 : 120} sauf={HEROS} mat={mat} />
     <Hero mat={mat} tv={tv} id={plan.id} />
     {d === "avenue" ? <><VoituresAvenue t={t} /><Trace t={t} /></> : d === "seine" ? <EauProche t={t} centre={plan.id === "vagues" ? [-216, -94] : [-245, -130]} taille={plan.id === "vagues" ? 64 : 110} y={-7.32} /> : <>
-      <Voitures liste={[...voituresRue(plan.id === "silence" || plan.id === "contre-plongee" || plan.id === "charge" || plan.id === "double" || plan.id === "fissures" || plan.id === "apres" ? 7.9 : t), ...circulation(t)]} />
+      <Voitures liste={[...voituresRue(plan.id === "silence" || plan.id === "contre-plongee" || plan.id === "charge" || plan.id === "double" || plan.id === "fissures" || plan.id === "apres" ? 7.9 : t), ...(plan.id === "file" ? [] : circulation(t))]} />
       {!["silence", "contre-plongee", "charge", "double", "fissures", "apres"].includes(plan.id) && <>{plan.id === "chaussures" && <Jambes m={mat4(rue(122, -5.6)[0], 0.14 + hauteur(t, 0), rue(122, -5.6)[1], CAP + 2.52, 0.004 * t)} />}<Foule liste={plan.id === "chaussures" ? [] : plan.id.startsWith("saut") || plan.id === "impact" ? [sauteur(t)] : passantsRue(t)} />{d !== "ciel" && <Terrasse t={t} />}{d !== "ciel" && debris}</>}
       {plan.id === "chaussures" && <Mire h={hauteur(t, 0)} />}
       {(plan.id === "retombee" || plan.id === "impact") && <Poussiere liste={bouffees(plan.id)} t={t} />}

@@ -58,7 +58,7 @@ export const GrosChiffre = ({ c }: { c: Chiffre }) => {
   const o = interpolate(t, [c.de, c.de + 0.15, c.a - 0.15, c.a], [0, 1, 1, 0]);
   return (
     <div style={{ position: "absolute", left: 60, top: 398, opacity: o, transform: `scale(${s})`, transformOrigin: "left center", fontFamily: POLICE, color: "#fff", textShadow: OMBRE }}>
-      <div style={{ display: "flex", alignItems: "baseline", fontWeight: 800, fontVariantNumeric: "tabular-nums" }}><span style={{ fontSize: 210, lineHeight: 0.95, letterSpacing: -8 }}>{c.avant}{(c.val * k).toFixed(c.dec ?? 0).replace(".", ",")}</span><span style={{ fontSize: 72, marginLeft: 16 }}>{c.unite}</span></div>
+      <div style={{ display: "flex", alignItems: "baseline", fontWeight: 800, fontVariantNumeric: "tabular-nums" }}><span style={{ fontSize: 210, lineHeight: 0.95, letterSpacing: -8 }}>{c.avant}{(Math.floor(c.val * k * 10 ** (c.dec ?? 0) + 1e-6) / 10 ** (c.dec ?? 0)).toFixed(c.dec ?? 0).replace(".", ",")}</span><span style={{ fontSize: 72, marginLeft: 16 }}>{c.unite}</span></div>
       {c.note && <div style={{ fontWeight: 600, fontSize: 32, marginTop: 8, background: ROUGE, display: "inline-block", padding: "6px 14px", borderRadius: 6, textShadow: "none" }}>{c.note}</div>}
     </div>
   );

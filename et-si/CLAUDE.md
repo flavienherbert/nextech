@@ -29,10 +29,18 @@ Vidéos TikTok de simulation 3D codées (Remotion, three.js), racontées en fran
 - Chute Rapier : `npm run chute` → `sujets/<sujet>/chute.json`.
 - Voix : `scripts/caler.py`, puis `sujets/<sujet>/bruitages.py`, puis `scripts/mixer.sh <sujet> <durée>` (les .wav ne sont pas versionnés).
 - Contrôle : `npx remotion bundle src/index.ts --out-dir <paquet>`, puis `node scripts/planche.mjs <paquet> <dossier> 0.3 4 <images>`.
-- Rendu : supprimer `rendu/`, puis `scripts/rendre.sh <images>` en arrière-plan (reprise automatique), `scripts/sauver-rendu.sh` toutes les 10 min (branche `rendu-temp`, à supprimer après livraison), puis `scripts/assembler.sh <sujet>`.
+- Rendu : supprimer `rendu/`, puis en arrière-plan et en même temps `scripts/rendre.sh <images>` et `scripts/rendre.sh <images> fin` (reprise automatique ; 1,35 s/image à deux contre 2,5 s seul), `scripts/sauver-rendu.sh` toutes les 10 min (branche `rendu-temp`, à supprimer après livraison), puis `scripts/assembler.sh <sujet>`.
+
+- Retouche partielle : `scripts/retoucher.sh <paquet> <liste « début fin »>` ; `assembler.sh` remplace ces images exactement.
 
 ## Pièges connus
+- Contrôler le MP4 FINAL, pas seulement les morceaux : images de chaque raccord, chiffres avant et après leur mot.
+- Regarder chaque plan en mouvement (1 image sur 10) : une image fixe ne montre pas une voiture qui traverse la caméra.
+- `ffprobe -of csv` ajoute une virgule : ne garder que les chiffres. Ne pas poser les retouches avec le filtre `overlay` (couleurs et images fausses).
 - edge-tts : ajouter `/root/.ccr/ca-bundle.crt` au fichier certifi de l'environnement Python.
 - Voix Julian (Higgsfield), validée : `text2speech_v2`, variant `elevenlabs`, voice_id `95429266-c0ac-4137-a209-63b8812b0f23`, accélérée avec `atempo=1.07`. 3,3 crédits pour 183 mots.
 - La tour Eiffel d'OSM est en blocs pleins : `src/commun/Eiffel.tsx`. Les voitures sont trop simples pour un gros plan : `Roue.tsx`, `Chaussures.tsx`.
 - L'orientation des quais et façades vient de `quartier.py` ; compter les façades exposées après chaque nouveau quartier.
+
+## Livrées
+- `gravite-5-secondes` : 72,2 s, 39,8 Mo, envoyée pour la VALIDATION 3.
